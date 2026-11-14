@@ -29,7 +29,7 @@ include 'includes/header/header.php';
                     </p>
                 </div>
                 <div class="mt-4 md:mt-0">
-                    <a href="/logout.php" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all shadow-md">
+                    <a href="<?php echo url('logout.php'); ?>" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-all shadow-md">
                         <i class="fas fa-sign-out-alt mr-2"></i>Logout
                     </a>
                 </div>
@@ -62,7 +62,7 @@ include 'includes/header/header.php';
                     </div>
                     
                     <div class="mt-6">
-                        <button class="w-full btn-outline">
+                        <button class="btn btn-outline w-full">
                             <i class="fas fa-edit mr-2"></i>Edit Profile
                         </button>
                     </div>
@@ -105,15 +105,15 @@ include 'includes/header/header.php';
                             </div>
                         </div>
                         <div class="space-y-2">
-                            <a href="/services.php" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
+                            <a href="<?php echo url('services.php'); ?>" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
                                 <i class="fas fa-briefcase mr-2 text-blue-600"></i>
                                 <span class="text-gray-700">Browse Services</span>
                             </a>
-                            <a href="/portfolio.php" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
+                            <a href="<?php echo url('portfolio.php'); ?>" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
                                 <i class="fas fa-folder mr-2 text-blue-600"></i>
                                 <span class="text-gray-700">View Portfolio</span>
                             </a>
-                            <a href="/contact.php" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
+                            <a href="<?php echo url('contact.php'); ?>" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
                                 <i class="fas fa-envelope mr-2 text-blue-600"></i>
                                 <span class="text-gray-700">Contact Us</span>
                             </a>
@@ -173,7 +173,7 @@ include 'includes/header/header.php';
                     <div class="text-4xl mb-3">📚</div>
                     <h3 class="font-semibold text-gray-900 mb-2">Explore Services</h3>
                     <p class="text-sm text-gray-600 mb-4">Discover our comprehensive range of technology and accounting services</p>
-                    <a href="/services.php" class="text-blue-600 hover:text-blue-700 font-medium text-sm">
+                    <a href="<?php echo url('services.php'); ?>" class="text-blue-600 hover:text-blue-700 font-medium text-sm">
                         Learn More <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>
@@ -181,7 +181,7 @@ include 'includes/header/header.php';
                     <div class="text-4xl mb-3">💼</div>
                     <h3 class="font-semibold text-gray-900 mb-2">View Portfolio</h3>
                     <p class="text-sm text-gray-600 mb-4">Check out our latest projects and success stories</p>
-                    <a href="/portfolio.php" class="text-purple-600 hover:text-purple-700 font-medium text-sm">
+                    <a href="<?php echo url('portfolio.php'); ?>" class="text-purple-600 hover:text-purple-700 font-medium text-sm">
                         View Projects <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>
@@ -189,7 +189,7 @@ include 'includes/header/header.php';
                     <div class="text-4xl mb-3">📞</div>
                     <h3 class="font-semibold text-gray-900 mb-2">Get in Touch</h3>
                     <p class="text-sm text-gray-600 mb-4">Have a project in mind? Let's discuss how we can help</p>
-                    <a href="/contact.php" class="text-pink-600 hover:text-pink-700 font-medium text-sm">
+                    <a href="<?php echo url('contact.php'); ?>" class="text-pink-600 hover:text-pink-700 font-medium text-sm">
                         Contact Us <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </div>

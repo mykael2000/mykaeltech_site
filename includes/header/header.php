@@ -28,6 +28,7 @@ $isLoggedIn = isLoggedIn();
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="<?php echo SITE_FAVICON; ?>">
+</head>
 <body class="bg-gray-50 text-gray-900 antialiased">
 
     <!-- Navigation Bar -->

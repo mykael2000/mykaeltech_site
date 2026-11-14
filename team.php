@@ -49,10 +49,15 @@ include 'includes/header/header.php';
 ?>
 
 <!-- Page Header -->
-<section class="bg-gradient-to-br from-brand-primary via-brand-secondary to-violet-600 text-white py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slide-down">Meet Our Team</h1>
-        <p class="text-xl md:text-2xl max-w-3xl mx-auto text-white/90 animate-slide-up">
+<section class="page-hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-orb orb-a"></div>
+    <div class="hero-orb orb-b"></div>
+    <div class="hero-orb orb-c"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="hero-badge hero-anim-1"><i class="fas fa-users"></i> The people</span>
+        <h1 class="hero-title hero-anim-2" style="margin-top: 1.2rem;">Meet Our <span class="text-gradient-hero">Team</span></h1>
+        <p class="page-hero-sub hero-anim-3">
             Talented professionals dedicated to delivering excellence
         </p>
     </div>
@@ -192,12 +197,12 @@ include 'includes/header/header.php';
 <section class="py-20 bg-white">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-12">
-            <div class="text-6xl mb-6">ðŸš€</div>
+            <div class="text-6xl mb-6">🚀</div>
             <h2 class="text-4xl font-bold text-gray-900 mb-4">Want to Join Our Team?</h2>
             <p class="text-xl text-gray-600 mb-8">
                 We're always looking for talented individuals who are passionate about technology and innovation.
             </p>
-            <a href="/contact.php" class="inline-block bg-brand-primary text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-all shadow-lg transform hover:-translate-y-1">
+            <a href="<?php echo url('contact.php'); ?>" class="inline-block bg-brand-primary text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition-all shadow-lg transform hover:-translate-y-1">
                 <i class="fas fa-paper-plane mr-2"></i>Get in Touch
             </a>
         </div>

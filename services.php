@@ -36,16 +36,15 @@ include 'includes/header/header.php';
 ?>
 
 <!-- Page Header -->
-<section class="relative py-20 bg-gradient-to-br from-brand-primary via-brand-secondary to-violet-600 text-white overflow-hidden">
-    <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-0 left-0 w-96 h-96 bg-white rounded-full filter blur-3xl animate-pulse"></div>
-    </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white mb-6">
-            <i class="fas fa-cogs"></i> Our Capabilities
-        </span>
-        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 animate-slide-down">Our Services</h1>
-        <p class="text-xl md:text-2xl max-w-3xl mx-auto text-white/90 animate-slide-up">
+<section class="page-hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-orb orb-a"></div>
+    <div class="hero-orb orb-b"></div>
+    <div class="hero-orb orb-c"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="hero-badge hero-anim-1"><i class="fas fa-cogs"></i> Our Capabilities</span>
+        <h1 class="hero-title hero-anim-2" style="margin-top: 1.2rem;">Our <span class="text-gradient-hero">Services</span></h1>
+        <p class="page-hero-sub hero-anim-3">
             Comprehensive technology and accounting solutions tailored to your business needs
         </p>
     </div>
@@ -75,7 +74,7 @@ include 'includes/header/header.php';
                         <span class="text-sm text-gray-600">Starting at</span>
                         <span class="text-2xl font-bold text-brand-primary"><?php echo $service['starting_price']; ?></span>
                     </div>
-                    <button class="w-full btn btn-primary" data-modal-target="quote-modal-<?php echo $index; ?>">
+                    <button class="w-full btn btn-primary" data-modal-open="quote-modal-<?php echo $index; ?>">
                         Request Quote
                     </button>
                 </div>
@@ -94,7 +93,7 @@ include 'includes/header/header.php';
                     </div>
                     
                     <div class="p-6">
-                        <form method="POST" action="/contact.php" class="space-y-4">
+                        <form method="POST" action="<?php echo url('contact.php'); ?>" class="space-y-4">
                             <input type="hidden" name="service" value="<?php echo htmlspecialchars($service['name']); ?>">
                             <input type="hidden" name="quote_request" value="1">
                             
@@ -132,10 +131,10 @@ include 'includes/header/header.php';
                             </div>
                             
                             <div class="flex gap-4 pt-4">
-                                <button type="submit" class="flex-1 btn-primary">
+                                <button type="submit" class="flex-1 btn btn-primary">
                                     <i class="fas fa-paper-plane mr-2"></i>Send Request
                                 </button>
-                                <button type="button" data-modal-close class="flex-1 btn-secondary">
+                                <button type="button" data-modal-close class="flex-1 btn btn-outline">
                                     Cancel
                                 </button>
                             </div>
@@ -228,10 +227,10 @@ include 'includes/header/header.php';
             Let's discuss your project and how we can help you succeed
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact.php" class="btn px-8 py-4 text-lg bg-white text-brand-primary hover:bg-yellow-300 hover:text-gray-900 transition-all shadow-lg font-bold">
+            <a href="<?php echo url('contact.php'); ?>" class="btn px-8 py-4 text-lg bg-white text-brand-primary hover:bg-yellow-300 hover:text-gray-900 transition-all shadow-lg font-bold">
                 Contact Us
             </a>
-            <a href="/portfolio.php" class="btn px-8 py-4 text-lg border-2 border-white text-white hover:bg-white hover:text-brand-primary transition-all font-bold">
+            <a href="<?php echo url('portfolio.php'); ?>" class="btn px-8 py-4 text-lg border-2 border-white text-white hover:bg-white hover:text-brand-primary transition-all font-bold">
                 View Portfolio
             </a>
         </div>

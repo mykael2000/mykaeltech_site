@@ -92,10 +92,15 @@ include 'includes/header/header.php';
 ?>
 
 <!-- Page Header -->
-<section class="bg-gradient-to-br from-brand-primary via-brand-secondary to-violet-600 text-white py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slide-down">Get in Touch</h1>
-        <p class="text-xl md:text-2xl max-w-3xl mx-auto text-white/90 animate-slide-up">
+<section class="page-hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-orb orb-a"></div>
+    <div class="hero-orb orb-b"></div>
+    <div class="hero-orb orb-c"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="hero-badge hero-anim-1"><i class="fas fa-envelope"></i> Say hello</span>
+        <h1 class="hero-title hero-anim-2" style="margin-top: 1.2rem;">Get in <span class="text-gradient-hero">Touch</span></h1>
+        <p class="page-hero-sub hero-anim-3">
             We'd love to hear from you. Let's start a conversation.
         </p>
     </div>
@@ -257,7 +262,7 @@ include 'includes/header/header.php';
                                       placeholder="Tell us about your project or inquiry..."><?php echo htmlspecialchars($_POST['message'] ?? ''); ?></textarea>
                         </div>
                         
-                        <button type="submit" class="w-full btn-primary py-4 text-lg">
+                        <button type="submit" class="btn btn-primary w-full py-4 text-lg">
                             <i class="fas fa-paper-plane mr-2"></i>Send Message
                         </button>
                     </form>
@@ -284,7 +289,7 @@ include 'includes/header/header.php';
                     <span class="text-lg font-semibold text-gray-900"><?php echo $faq['question']; ?></span>
                     <i class="fas fa-chevron-down accordion-icon transition-transform duration-300 text-brand-primary"></i>
                 </button>
-                <div class="accordion-content hidden">
+                <div class="accordion-content">
                     <p class="text-gray-700"><?php echo $faq['answer']; ?></p>
                 </div>
             </div>

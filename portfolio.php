@@ -16,7 +16,7 @@ $projects = [
         'category' => 'web',
         'github_url' => 'https://github.com/mykael2000/mykaeltech_site',
         'demo_url' => '',
-        'image' => '/public/logo.png',
+        'image' => asset('logo.png'),
         'stars' => 0,
         'forks' => 0,
     ],
@@ -27,7 +27,7 @@ $projects = [
         'category' => 'web',
         'github_url' => '#',
         'demo_url' => '#',
-        'image' => '/public/logo.png',
+        'image' => asset('logo.png'),
         'stars' => 45,
         'forks' => 12,
     ],
@@ -38,7 +38,7 @@ $projects = [
         'category' => 'fintech',
         'github_url' => '#',
         'demo_url' => '#',
-        'image' => '/public/logo.png',
+        'image' => asset('logo.png'),
         'stars' => 78,
         'forks' => 23,
     ],
@@ -49,7 +49,7 @@ $projects = [
         'category' => 'cloud',
         'github_url' => '#',
         'demo_url' => '',
-        'image' => '/public/logo.png',
+        'image' => asset('logo.png'),
         'stars' => 34,
         'forks' => 8,
     ],
@@ -60,7 +60,7 @@ $projects = [
         'category' => 'mobile',
         'github_url' => '#',
         'demo_url' => '#',
-        'image' => '/public/logo.png',
+        'image' => asset('logo.png'),
         'stars' => 92,
         'forks' => 31,
     ],
@@ -71,7 +71,7 @@ $projects = [
         'category' => 'design',
         'github_url' => '#',
         'demo_url' => '#',
-        'image' => '/public/logo.png',
+        'image' => asset('logo.png'),
         'stars' => 156,
         'forks' => 42,
     ],
@@ -81,10 +81,15 @@ include 'includes/header/header.php';
 ?>
 
 <!-- Page Header -->
-<section class="bg-gradient-to-br from-brand-primary via-brand-secondary to-violet-600 text-white py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-slide-down">Our Portfolio</h1>
-        <p class="text-xl md:text-2xl max-w-3xl mx-auto text-white/90 animate-slide-up">
+<section class="page-hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-orb orb-a"></div>
+    <div class="hero-orb orb-b"></div>
+    <div class="hero-orb orb-c"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <span class="hero-badge hero-anim-1"><i class="fas fa-briefcase"></i> Selected work</span>
+        <h1 class="hero-title hero-anim-2" style="margin-top: 1.2rem;">Our <span class="text-gradient-hero">Portfolio</span></h1>
+        <p class="page-hero-sub hero-anim-3">
             Explore our latest projects and successful implementations
         </p>
     </div>
@@ -268,10 +273,10 @@ include 'includes/header/header.php';
             Let's work together to bring your ideas to life
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact.php" class="bg-white text-brand-primary px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 hover:text-blue-800 transition-all shadow-lg">
+            <a href="<?php echo url('contact.php'); ?>" class="bg-white text-brand-primary px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 hover:text-blue-800 transition-all shadow-lg">
                 Start a Project
             </a>
-            <a href="/services.php" class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-brand-primary transition-all">
+            <a href="<?php echo url('services.php'); ?>" class="border-2 border-white text-white px-8 py-4 rounded-lg font-bold text-lg hover:bg-white hover:text-brand-primary transition-all">
                 View Services
             </a>
         </div>

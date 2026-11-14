@@ -856,3 +856,8 @@ input::placeholder, textarea::placeholder { color: var(--ink-text-muted); }
 .scroll-progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: rgba(15, 23, 42, 0.18); z-index: 260; }
 .scroll-progress-track .progress-bar { height: 4px; background: linear-gradient(90deg, #0891b2, #7c3aed); box-shadow: 0 0 10px rgba(8, 145, 178, 0.6); }
 .text-gradient-hero { background: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* ===== Inner Page Hero (shared Aurora style) ===== */
+.page-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, #04212e 0%, #0f172a 48%, #1e1b4b 100%); padding: 8rem 0 5.5rem; }
+.page-hero .page-hero-sub { color: #cbd5e1; font-size: 1.1rem; line-height: 1.75; max-width: 44rem; margin: 1rem auto 0; }
+.page-hero .hero-badge i { color: #67e8f9; }
+@media (max-width: 640px) { .page-hero { padding: 7rem 0 4rem; } }

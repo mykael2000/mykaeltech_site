@@ -97,7 +97,7 @@ include 'includes/header/header.php';
                     </a>
                 </div>
                 
-                <button type="submit" class="w-full btn-primary py-3 text-lg">
+                <button type="submit" class="btn btn-primary w-full py-3 text-lg">
                     <i class="fas fa-sign-in-alt mr-2"></i>Login
                 </button>
             </form>
@@ -106,7 +106,7 @@ include 'includes/header/header.php';
             <div class="mt-6 text-center border-t border-gray-200 pt-6">
                 <p class="text-gray-600">
                     Don't have an account?
-                    <a href="/register.php" class="text-blue-600 hover:text-blue-700 font-semibold">
+                    <a href="<?php echo url('register.php'); ?>" class="text-blue-600 hover:text-blue-700 font-semibold">
                         Register here
                     </a>
                 </p>
@@ -114,7 +114,7 @@ include 'includes/header/header.php';
             
             <!-- Back to Home -->
             <div class="mt-4 text-center">
-                <a href="/index.php" class="text-gray-500 hover:text-gray-700 text-sm">
+                <a href="<?php echo url('index.php'); ?>" class="text-gray-500 hover:text-gray-700 text-sm">
                     <i class="fas fa-arrow-left mr-1"></i>Back to Home
                 </a>
             </div>
