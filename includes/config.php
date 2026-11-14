@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // Using SCRIPT_NAME (not DOCUMENT_ROOT) keeps BASE_URL === "" at the web root,
 // which avoids broken "//public/..." protocol-relative asset URLs there.
 $__scriptName = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '';
-$__baseDir = rtrim(dirname($__scriptName), '/');
+$__baseDir = rtrim(str_replace('\\', '/', dirname($__scriptName)), '/');
 define('BASE_URL', ($__baseDir === '' || $__baseDir === '.') ? '' : $__baseDir);
 unset($__scriptName, $__baseDir);
 
