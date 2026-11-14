@@ -145,16 +145,29 @@ function initScrollAnimations() {
         return;
     }
     
+    const reveal = (el) => {
+        el.classList.add('visible');
+    };
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
+                reveal(entry.target);
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    
-    elements.forEach(el => observer.observe(el));
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+
+    elements.forEach(el => {
+        // Reveal anything already on screen right away — don't wait for the
+        // observer's async first callback or a scroll event.
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            reveal(el);
+        } else {
+            observer.observe(el);
+        }
+    });
 }
 
 /**

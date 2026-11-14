@@ -2,7 +2,7 @@
     <x-slot name="title">Portfolio</x-slot>
 
     <section class="bg-glow">
-        <div class="page-shell page-hero text-center" data-reveal>
+        <div class="page-shell page-hero text-center">
             <h1 class="text-4xl font-extrabold text-white sm:text-5xl">Portfolio</h1>
             <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
                 A showcase of what our community and studio have built. Open any project for the full story and live links.

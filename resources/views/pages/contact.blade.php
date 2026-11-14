@@ -2,7 +2,7 @@
     <x-slot name="title">Contact</x-slot>
 
     <section class="bg-glow">
-        <div class="page-shell page-hero text-center" data-reveal>
+        <div class="page-shell page-hero text-center">
             <h1 class="text-4xl font-extrabold text-white sm:text-5xl">Let's build something together</h1>
             <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
                 Have a project, a question, or want to partner with the community? We reply within 24 hours.

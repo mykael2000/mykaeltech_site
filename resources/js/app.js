@@ -114,7 +114,16 @@ function revealOnScroll() {
             if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target) }
         })
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
-    els.forEach((el) => io.observe(el))
+    els.forEach((el) => {
+        // Reveal anything already on screen immediately — don't depend on the
+        // observer's async first callback or a scroll event.
+        const rect = el.getBoundingClientRect()
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            el.classList.add('is-visible')
+        } else {
+            io.observe(el)
+        }
+    })
 }
 
 function initCounters() {

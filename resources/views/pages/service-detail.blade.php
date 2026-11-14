@@ -2,7 +2,7 @@
     <x-slot name="title">{{ $service->title }} — Services</x-slot>
 
     <section class="bg-glow relative overflow-hidden">
-        <div class="page-shell page-shell--content page-hero" data-reveal>
+        <div class="page-shell page-shell--content page-hero">
             <a href="{{ route('services') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-brand-200"><i data-lucide="arrow-left" class="h-4 w-4"></i>All services</a>
             <div class="mt-6 flex items-center gap-4 text-5xl">
                 <span class="pro-icon" aria-hidden="true"><i data-lucide="layers-3" class="h-7 w-7"></i></span>

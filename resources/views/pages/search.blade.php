@@ -2,7 +2,7 @@
     <x-slot name="title">Search</x-slot>
 
     <section class="bg-glow relative overflow-hidden">
-        <div class="page-shell page-shell--narrow page-hero" data-reveal>
+        <div class="page-shell page-shell--narrow page-hero">
             <h1 class="text-4xl font-extrabold text-white sm:text-5xl">Search</h1>
             <p class="mt-4 text-lg text-slate-400">
                 Find services, projects, learning posts, tech facts, and events across MykaelTech.

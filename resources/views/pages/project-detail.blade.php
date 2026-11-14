@@ -2,7 +2,7 @@
     <x-slot name="title">{{ $project->title }} — Portfolio</x-slot>
 
     <section class="bg-glow relative overflow-hidden">
-        <div class="page-shell page-shell--content page-hero" data-reveal>
+        <div class="page-shell page-shell--content page-hero">
             <a href="{{ route('portfolio') }}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-300 hover:text-brand-200"><i data-lucide="arrow-left" class="h-4 w-4"></i>Back to portfolio</a>
             <div class="mt-8 flex items-start justify-between gap-6">
                 <div>

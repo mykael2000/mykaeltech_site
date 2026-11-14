@@ -2,7 +2,7 @@
     <x-slot name="title">Learn — Updates, Facts & Tutorials</x-slot>
 
     <section class="bg-glow">
-        <div class="page-shell page-hero text-center" data-reveal>
+        <div class="page-shell page-hero text-center">
             <h1 class="text-4xl font-extrabold text-white sm:text-5xl">Learn in public</h1>
             <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
                 Learning updates from members, curated tech facts, tutorials and platform news — the heartbeat of the community.

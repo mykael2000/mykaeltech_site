@@ -5,7 +5,7 @@
         <div class="absolute inset-0 -z-10">
             <div class="absolute left-1/2 top-10 h-72 w-[800px] -translate-x-1/2 rounded-full bg-brand-600/20 blur-3xl"></div>
         </div>
-        <div class="page-shell page-hero text-center" data-reveal>
+        <div class="page-shell page-hero text-center">
             <span class="inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-4 py-1.5 text-sm font-medium text-brand-300">
                 <span class="h-1.5 w-1.5 rounded-full bg-brand-400"></span>
                 The people behind the platform

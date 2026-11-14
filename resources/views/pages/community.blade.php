@@ -2,7 +2,7 @@
     <x-slot name="title">Community</x-slot>
 
     <section class="bg-glow">
-        <div class="page-shell page-hero text-center" data-reveal>
+        <div class="page-shell page-hero text-center">
             <h1 class="text-4xl font-extrabold text-white sm:text-5xl">The MykaelTech Community</h1>
             <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-400">
                 <span class="font-semibold text-brand-300" data-counter="{{ $membersCount }}">{{ $membersCount }}</span> members and growing.
