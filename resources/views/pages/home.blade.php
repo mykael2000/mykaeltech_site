@@ -15,7 +15,7 @@
 
                 <h1 class="mt-5 text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
                     We build, learn and grow
-                    <span class="block h-[1.15em]">
+                    <span class="block min-h-[1.15em]">
                         <span x-data="typewriter({{ \Illuminate\Support\Js::from(['innovative web apps','modern mobile experiences','open-source tools','the next big thing']) }})" x-init="start()" class="text-gradient"><span x-text="text"></span></span><span class="tw-caret" aria-hidden="true"></span>
                     </span>
                 </h1>
@@ -232,20 +232,16 @@
              x-data="testimonialSlider({{ \Illuminate\Support\Js::from($testimonials->map(fn ($t) => ['content' => $t->content, 'author_name' => $t->author_name, 'author_role' => $t->author_role, 'company' => $t->company, 'rating' => $t->rating])->values()->all()) }})">
             <div class="glass relative rounded-3xl p-8 text-center sm:p-10">
                 <i data-lucide="quote" class="mx-auto h-8 w-8 text-brand-500/50"></i>
-                <template x-if="testimonials.length">
-                    <div>
-                        <p class="mt-5 text-lg leading-relaxed text-slate-300" x-text="`“${testimonials[current].content}”`"></p>
-                        <div class="mt-6 flex items-center justify-center gap-1" x-show="testimonials[current].rating">
-                            <template x-for="n in 5" :key="n">
-                                <i data-lucide="star" class="h-4 w-4" :class="(n <= (testimonials[current].rating || 0)) ? 'fill-amber-400 text-amber-400' : 'text-slate-600'"></i>
-                            </template>
-                        </div>
-                        <div class="mt-5">
-                            <p class="font-semibold text-white" x-text="testimonials[current].author_name"></p>
-                            <p class="text-sm text-slate-400" x-text="[testimonials[current].author_role, testimonials[current].company].filter(Boolean).join(' · ')"></p>
-                        </div>
+                <div x-show="testimonials.length">
+                    <p class="mt-5 text-lg leading-relaxed text-slate-300" x-text="`“${testimonials[current].content}”`"></p>
+                    <div class="mt-6 flex items-center justify-center gap-1 text-lg leading-none" x-show="testimonials[current].rating">
+                        <span :class="star(1).cls" x-text="star(1).char"></span><span :class="star(2).cls" x-text="star(2).char"></span><span :class="star(3).cls" x-text="star(3).char"></span><span :class="star(4).cls" x-text="star(4).char"></span><span :class="star(5).cls" x-text="star(5).char"></span>
                     </div>
-                </template>
+                    <div class="mt-5">
+                        <p class="font-semibold text-white" x-text="testimonials[current].author_name"></p>
+                        <p class="text-sm text-slate-400" x-text="[testimonials[current].author_role, testimonials[current].company].filter(Boolean).join(' · ')"></p>
+                    </div>
+                </div>
             </div>
             <div class="mt-6 flex items-center justify-center gap-4">
                 <button type="button" @click="prev()" class="btn !border !border-white/10 !bg-white/5 !p-2.5 text-white hover:!bg-white/10" aria-label="Previous testimonial"><i data-lucide="chevron-left" class="h-5 w-5"></i></button>

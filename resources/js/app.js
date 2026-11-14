@@ -98,6 +98,12 @@ function testimonialSlider(data = []) {
         destroyed() { clearInterval(this.auto) },
         next() { this.current = (this.current + 1) % this.testimonials.length },
         prev() { this.current = (this.current - 1 + this.testimonials.length) % this.testimonials.length },
+        star(n) {
+            const rating = this.testimonials[this.current]?.rating || 0;
+            return n <= rating
+                ? { char: '★', cls: 'text-amber-400' }
+                : { char: '☆', cls: 'text-slate-600' };
+        },
     }
 }
 window.testimonialSlider = testimonialSlider
