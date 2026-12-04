@@ -64,3 +64,27 @@ function save_site_settings(array $settings): bool {
     $json = json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     return $json !== false && file_put_contents($file, $json, LOCK_EX) !== false;
 }
+
+/**
+ * Load an arbitrary JSON document from /data/site/<name>.json (assoc or list).
+ */
+function load_json(string $name, $default) {
+    $file = SITE_DATA_PATH . '/' . basename($name) . '.json';
+    if (file_exists($file)) {
+        $data = json_decode((string) file_get_contents($file), true);
+        if ($data !== null) {
+            return $data;
+        }
+    }
+    return $default;
+}
+
+/**
+ * Persist an arbitrary JSON document to /data/site/<name>.json.
+ */
+function save_json(string $name, $data): bool {
+    ensure_site_data_dir();
+    $file = SITE_DATA_PATH . '/' . basename($name) . '.json';
+    $json = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    return $json !== false && file_put_contents($file, $json, LOCK_EX) !== false;
+}

@@ -10,14 +10,17 @@ $services = $GLOBALS['services'];
 $technologies = $GLOBALS['technologies'];
 $testimonials = $GLOBALS['testimonials'];
 $stats = $GLOBALS['stats'];
+$home = $GLOBALS['homepage'];
+$banners = array_values(array_filter($GLOBALS['banners'], fn($b) => !empty($b['enabled'])));
+$faqsHome = array_values(array_filter($GLOBALS['faqs'], fn($f) => in_array($f['page'] ?? 'all', ['home', 'all'], true)));
+$featuredProjects = array_values(array_filter($GLOBALS['projects'], fn($p) => !empty($p['featured'])));
+if (!$featuredProjects) {
+    $featuredProjects = array_slice($GLOBALS['projects'], 0, 3);
+}
+$featuredProjects = array_slice($featuredProjects, 0, 3);
+$ctaUrl = fn($l) => is_string($l) && preg_match('#^https?://#', $l) ? $l : url($l ?: 'index.php');
 
-$typewriterWords = htmlspecialchars(json_encode([
-    'software products',
-    'fintech platforms',
-    'cloud solutions',
-    'learning experiences',
-    'professional CVs',
-], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES);
+$typewriterWords = htmlspecialchars(json_encode($home['typewriter_words'] ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES);
 
 include 'includes/header/header.php';
 ?>
@@ -38,11 +41,11 @@ include 'includes/header/header.php';
             <div class="text-center md:text-left">
                 <span class="hero-badge hero-anim-1">
                     <span class="pulse-dot"></span>
-                    A community of builders, not just an agency
+                    <?php echo htmlspecialchars($home['hero_badge'] ?? ''); ?>
                 </span>
 
                 <h1 class="hero-title hero-anim-2">
-                    Build. Learn. <span class="text-gradient-hero">Belong.</span>
+                    <?php echo htmlspecialchars($home['hero_title'] ?? ''); ?> <span class="text-gradient-hero"><?php echo htmlspecialchars($home['hero_title_highlight'] ?? ''); ?></span>
                 </h1>
 
                 <p class="typewriter-line hero-anim-3">
@@ -50,17 +53,15 @@ include 'includes/header/header.php';
                 </p>
 
                 <p class="hero-sub hero-anim-3">
-                    MykaelTech bridges technology and accounting — explore our services,
-                    showcase your portfolio, track your learning, and generate a
-                    professional CV, all in one place.
+                    <?php echo htmlspecialchars($home['hero_subtitle'] ?? ''); ?>
                 </p>
 
                 <div class="hero-anim-4" style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
-                    <a href="<?php echo route('join'); ?>" class="btn btn-white px-7 py-3.5 text-base">
-                        <i class="fas fa-user-plus"></i>Join the Community
+                    <a href="<?php echo $ctaUrl($home['cta_primary_link'] ?? 'register.php'); ?>" class="btn btn-white px-7 py-3.5 text-base">
+                        <i class="fas fa-user-plus"></i><?php echo htmlspecialchars($home['cta_primary_text'] ?? 'Join the Community'); ?>
                     </a>
-                    <a href="<?php echo route('portfolio'); ?>" class="btn btn-glass px-7 py-3.5 text-base">
-                        <i class="fas fa-briefcase"></i>View Portfolio
+                    <a href="<?php echo $ctaUrl($home['cta_secondary_link'] ?? 'portfolio.php'); ?>" class="btn btn-glass px-7 py-3.5 text-base">
+                        <i class="fas fa-briefcase"></i><?php echo htmlspecialchars($home['cta_secondary_text'] ?? 'View Portfolio'); ?>
                     </a>
                     <button type="button" class="btn btn-glass px-7 py-3.5 text-base" data-modal-open="quote-modal">
                         <i class="fas fa-paper-plane"></i>Get a Quote
@@ -98,6 +99,34 @@ include 'includes/header/header.php';
         </div>
     </div>
 </section>
+
+<!-- ============ BANNERS ============ -->
+<?php if ($banners): ?>
+<section class="py-6" style="background: #fff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 <?php echo count($banners) > 1 ? 'md:grid-cols-2' : ''; ?> gap-6">
+            <?php foreach ($banners as $bi => $banner):
+                $bStyle = $banner['style'] ?? 'info';
+                $bBg = $bStyle === 'promo' ? 'linear-gradient(120deg,#0891b2,#7c3aed)' : ($bStyle === 'alert' ? 'linear-gradient(120deg,#f59e0b,#ef4444)' : 'linear-gradient(120deg,#0ea5e9,#6366f1)');
+                $bColor = $bStyle === 'alert' ? '#1f2937' : '#fff';
+            ?>
+            <div class="banner-card scroll-animate" style="background: <?php echo $bBg; ?>; border-radius: 1rem; padding: 1.4rem 1.6rem; color: <?php echo $bColor; ?>; display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; animation-delay: <?php echo $bi * 0.1; ?>s;">
+                <div>
+                    <strong style="font-size:1.05rem;"><?php echo htmlspecialchars($banner['title'] ?? ''); ?></strong>
+                    <?php if (!empty($banner['text'])): ?>
+                    <p style="margin:0.3rem 0 0; font-size:0.9rem; opacity:0.92;"><?php echo htmlspecialchars($banner['text']); ?></p>
+                    <?php endif; ?>
+                </div>
+                <?php if (!empty($banner['cta_label']) && !empty($banner['cta_url'])): ?>
+                <a href="<?php echo $ctaUrl($banner['cta_url']); ?>" class="btn" style="background:#fff; color:#0f172a; padding:0.5rem 1.1rem; font-size:0.85rem; white-space:nowrap;"><?php echo htmlspecialchars($banner['cta_label']); ?></a>
+                <?php endif; ?>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <!-- ============ TECH MARQUEE ============ -->
 <div class="marquee-band" aria-label="Technologies we use">
     <div class="marquee-track">
@@ -133,11 +162,10 @@ include 'includes/header/header.php';
 <section class="py-20" style="background: #fff;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center scroll-animate" style="margin-bottom: 3rem;">
-            <span class="section-kicker"><i class="fas fa-layer-group"></i> What we do</span>
-            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;">Our Services</h2>
+            <span class="section-kicker"><i class="fas fa-layer-group"></i> <?php echo htmlspecialchars($home['services_kicker'] ?? 'What we do'); ?></span>
+            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;"><?php echo htmlspecialchars($home['services_heading'] ?? 'Our Services'); ?></h2>
             <p class="text-lg text-gray-600" style="margin-top: 0.9rem; max-width: 44rem; margin-left: auto; margin-right: auto;">
-                Comprehensive technology and accounting solutions tailored to your business needs —
-                click any card for a quick look.
+                <?php echo htmlspecialchars($home['services_sub'] ?? ''); ?>
             </p>
         </div>
 
@@ -190,11 +218,10 @@ include 'includes/header/header.php';
 <section class="py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center scroll-animate" style="margin-bottom: 3rem;">
-            <span class="section-kicker"><i class="fas fa-gem"></i> Why MykaelTech</span>
-            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;">Why Choose MykaelTech?</h2>
+            <span class="section-kicker"><i class="fas fa-gem"></i> <?php echo htmlspecialchars($home['why_kicker'] ?? 'Why MykaelTech'); ?></span>
+            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;"><?php echo htmlspecialchars($home['why_heading'] ?? 'Why Choose MykaelTech?'); ?></h2>
             <p class="text-lg text-gray-600" style="margin-top: 0.9rem; max-width: 44rem; margin-left: auto; margin-right: auto;">
-                We deliver excellence through innovation, expertise, and dedication — bridging
-                technology and accounting for maximum impact.
+                <?php echo htmlspecialchars($home['why_sub'] ?? ''); ?>
             </p>
         </div>
 
@@ -276,77 +303,49 @@ include 'includes/header/header.php';
 <section class="py-20" style="background: #fff;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center scroll-animate" style="margin-bottom: 3rem;">
-            <span class="section-kicker"><i class="fas fa-diagram-project"></i> Selected work</span>
-            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;">Featured Projects</h2>
+            <span class="section-kicker"><i class="fas fa-diagram-project"></i> <?php echo htmlspecialchars($home['projects_kicker'] ?? 'Selected work'); ?></span>
+            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;"><?php echo htmlspecialchars($home['projects_heading'] ?? 'Featured Projects'); ?></h2>
             <p class="text-lg text-gray-600" style="margin-top: 0.9rem; max-width: 44rem; margin-left: auto; margin-right: auto;">
-                A glimpse of the products we've shipped for our clients and community —
-                click a card to peek inside.
+                <?php echo htmlspecialchars($home['projects_sub'] ?? ''); ?>
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="proj-card scroll-animate"
+            <?php
+            $projGradients = [
+                'linear-gradient(135deg,#0891b2,#7c3aed)',
+                'linear-gradient(135deg,#10b981,#0d9488)',
+                'linear-gradient(135deg,#f97316,#ec4899)',
+            ];
+            $projIcons = ['fa-briefcase', 'fa-cloud', 'fa-graduation-cap'];
+            foreach ($featuredProjects as $pi => $fp):
+                $fpCat = ucfirst($fp['category'] ?? 'Project');
+            ?>
+            <div class="proj-card scroll-animate <?php echo $pi === 1 ? 'reveal-delay-1' : ($pi === 2 ? 'reveal-delay-2' : ''); ?>"
                  data-detail-trigger
                  role="button" tabindex="0"
-                 data-title="SmartPay Dashboard"
-                 data-icon="💳"
-                 data-badge="Fintech"
-                 data-desc="Real-time payment analytics platform with automated reconciliation and reporting. Tracks transactions across channels, flags anomalies, and exports audit-ready statements in seconds."
-                 data-features='["Real-time analytics","Automated reconciliation","Audit-ready exports","Role-based access"]'
+                 data-title="<?php echo htmlspecialchars($fp['name'] ?? '', ENT_QUOTES); ?>"
+                 data-icon="🚀"
+                 data-badge="<?php echo htmlspecialchars($fpCat, ENT_QUOTES); ?>"
+                 data-desc="<?php echo htmlspecialchars($fp['description'] ?? '', ENT_QUOTES); ?>"
+                 data-features="<?php echo htmlspecialchars(json_encode(array_values($fp['tech_stack'] ?? []), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES); ?>"
                  data-cta-href="<?php echo route('portfolio'); ?>"
                  data-cta-label="See case studies">
-                <div class="proj-thumb bg-gradient-to-br from-brand-primary to-violet-600">
-                    <i class="fas fa-wallet" style="color: #fff;"></i>
+                <div class="proj-thumb" style="background: <?php echo $projGradients[$pi % 3]; ?>;">
+                    <?php if (!empty($fp['image'])): ?>
+                    <img src="<?php echo htmlspecialchars($fp['image']); ?>" alt="" style="width:100%;height:100%;object-fit:cover;opacity:0.85;" onerror="this.style.display='none'">
+                    <?php else: ?>
+                    <i class="fas <?php echo $projIcons[$pi % 3]; ?>" style="color: #fff;"></i>
+                    <?php endif; ?>
                     <span class="proj-view"><i class="fas fa-eye"></i> Quick view</span>
                 </div>
                 <div class="proj-body">
-                    <span class="badge badge-primary">Fintech</span>
-                    <h3 class="text-lg font-bold text-gray-900" style="margin-top: 0.7rem; margin-bottom: 0.4rem;">SmartPay Dashboard</h3>
-                    <p class="text-gray-600" style="font-size: 0.9rem;">Real-time payment analytics with automated reconciliation.</p>
+                    <span class="badge badge-primary"><?php echo htmlspecialchars($fpCat); ?></span>
+                    <h3 class="text-lg font-bold text-gray-900" style="margin-top: 0.7rem; margin-bottom: 0.4rem;"><?php echo htmlspecialchars($fp['name'] ?? ''); ?></h3>
+                    <p class="text-gray-600" style="font-size: 0.9rem;"><?php echo htmlspecialchars(mb_strimwidth($fp['description'] ?? '', 0, 90, '…')); ?></p>
                 </div>
             </div>
-
-            <div class="proj-card scroll-animate reveal-delay-1"
-                 data-detail-trigger
-                 role="button" tabindex="0"
-                 data-title="MigrateX Suite"
-                 data-icon="☁️"
-                 data-badge="Cloud"
-                 data-desc="Zero-downtime cloud migration toolkit used to move 40+ workloads to AWS. Includes automated dependency mapping, staged cutovers, and live rollback protection."
-                 data-features='["Zero-downtime cutovers","40+ workloads migrated","Dependency mapping","Live rollback protection"]'
-                 data-cta-href="<?php echo route('portfolio'); ?>"
-                 data-cta-label="See case studies">
-                <div class="proj-thumb" style="background: linear-gradient(135deg, #10b981, #0d9488);">
-                    <i class="fas fa-cloud" style="color: #fff;"></i>
-                    <span class="proj-view"><i class="fas fa-eye"></i> Quick view</span>
-                </div>
-                <div class="proj-body">
-                    <span class="badge badge-primary">Cloud</span>
-                    <h3 class="text-lg font-bold text-gray-900" style="margin-top: 0.7rem; margin-bottom: 0.4rem;">MigrateX Suite</h3>
-                    <p class="text-gray-600" style="font-size: 0.9rem;">Zero-downtime toolkit that moved 40+ workloads to AWS.</p>
-                </div>
-            </div>
-
-            <div class="proj-card scroll-animate reveal-delay-2"
-                 data-detail-trigger
-                 role="button" tabindex="0"
-                 data-title="LearnHub LMS"
-                 data-icon="📚"
-                 data-badge="EdTech"
-                 data-desc="Community learning platform with courses, certifications, and CV generation. Members track progress, earn badges, and export professional CVs generated from their projects."
-                 data-features='["Courses & certifications","Progress tracking","CV generator","Community projects"]'
-                 data-cta-href="<?php echo route('portfolio'); ?>"
-                 data-cta-label="See case studies">
-                <div class="proj-thumb" style="background: linear-gradient(135deg, #f97316, #ec4899);">
-                    <i class="fas fa-graduation-cap" style="color: #fff;"></i>
-                    <span class="proj-view"><i class="fas fa-eye"></i> Quick view</span>
-                </div>
-                <div class="proj-body">
-                    <span class="badge badge-primary">EdTech</span>
-                    <h3 class="text-lg font-bold text-gray-900" style="margin-top: 0.7rem; margin-bottom: 0.4rem;">LearnHub LMS</h3>
-                    <p class="text-gray-600" style="font-size: 0.9rem;">Courses, certifications, and CV generation in one hub.</p>
-                </div>
-            </div>
+            <?php endforeach; ?>
         </div>
 
         <div class="text-center scroll-animate" style="margin-top: 3rem;">
@@ -401,15 +400,41 @@ include 'includes/header/header.php';
     </div>
 </section>
 
+<!-- ============ FAQ ============ -->
+<?php if ($faqsHome): ?>
+<section class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center scroll-animate" style="margin-bottom: 2.6rem;">
+            <span class="section-kicker"><i class="fas fa-circle-question"></i> <?php echo htmlspecialchars($home['faq_kicker'] ?? 'Good to know'); ?></span>
+            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;"><?php echo htmlspecialchars($home['faq_heading'] ?? 'Frequently Asked Questions'); ?></h2>
+            <p class="text-lg text-gray-600" style="margin-top: 0.9rem;"><?php echo htmlspecialchars($home['faq_sub'] ?? ''); ?></p>
+        </div>
+        <div class="space-y-4">
+            <?php foreach ($faqsHome as $index => $faq): ?>
+            <div class="accordion-item scroll-animate" style="animation-delay: <?php echo $index * 0.08; ?>s">
+                <button class="accordion-header">
+                    <span class="text-lg font-semibold text-gray-900"><?php echo htmlspecialchars($faq['question'] ?? ''); ?></span>
+                    <i class="fas fa-chevron-down accordion-icon transition-transform duration-300 text-brand-primary"></i>
+                </button>
+                <div class="accordion-content">
+                    <p class="text-gray-700"><?php echo htmlspecialchars($faq['answer'] ?? ''); ?></p>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <!-- ============ CALL TO ACTION ============ -->
 <section class="py-20" style="position: relative; overflow: hidden; background: linear-gradient(120deg, #0891b2 0%, #6d28d9 100%);">
     <div class="hero-orb orb-a" style="top: -180px; left: -80px; opacity: 0.35;"></div>
     <div class="hero-orb orb-b" style="bottom: -180px; right: -60px; opacity: 0.35;"></div>
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <span class="section-kicker on-dark scroll-animate"><i class="fas fa-rocket"></i> Let's build together</span>
-        <h2 class="section-heading scroll-animate" style="margin-top: 1.1rem; color: #fff;">Ready to Transform Your Business?</h2>
+        <h2 class="section-heading scroll-animate" style="margin-top: 1.1rem; color: #fff;"><?php echo htmlspecialchars($home['cta_band_heading'] ?? 'Ready to Transform Your Business?'); ?></h2>
         <p class="scroll-animate" style="font-size: 1.15rem; margin-top: 1rem; color: rgba(255,255,255,0.9);">
-            Let's discuss how we can help you achieve your technology and business goals.
+            <?php echo htmlspecialchars($home['cta_band_sub'] ?? "Let's discuss how we can help you achieve your technology and business goals."); ?>
         </p>
         <div class="scroll-animate" style="margin-top: 2.2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
             <a href="<?php echo route('contact'); ?>" class="btn btn-white px-7 py-3.5 text-base">

@@ -5,12 +5,17 @@
  */
 require_once 'includes/config.php';
 require_once 'includes/auth/functions.php';
+require_once 'includes/notifications.php';
+require_once 'includes/cv.php';
 
 // Require login
 requireLogin();
 
 $pageTitle = 'Dashboard';
 $user = getCurrentUser();
+$username = $user['username'] ?? ($_SESSION['username'] ?? '');
+$notifications = notifications_for_user($username);
+$cvExists = $username !== '' && cv_load($username) !== null;
 
 include 'includes/header/header.php';
 ?>
@@ -91,7 +96,7 @@ include 'includes/header/header.php';
                             </div>
                             <div class="flex justify-between items-center">
                                 <span class="text-gray-600">Notifications</span>
-                                <span class="font-bold text-gray-900">0</span>
+                                <span class="font-bold text-gray-900"><?php echo count($notifications); ?></span>
                             </div>
                         </div>
                     </div>
@@ -116,6 +121,10 @@ include 'includes/header/header.php';
                             <a href="<?php echo url('contact.php'); ?>" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
                                 <i class="fas fa-envelope mr-2 text-blue-600"></i>
                                 <span class="text-gray-700">Contact Us</span>
+                            </a>
+                            <a href="<?php echo url('cv.php'); ?>" class="block w-full text-left px-4 py-3 bg-gray-50 hover:bg-blue-50 rounded-lg transition-colors">
+                                <i class="fas fa-file-alt mr-2 text-purple-600"></i>
+                                <span class="text-gray-700"><?php echo $cvExists ? 'My CV Builder' : 'Create My CV'; ?></span>
                             </a>
                         </div>
                     </div>
@@ -156,15 +165,59 @@ include 'includes/header/header.php';
                                 <i class="fas fa-bell text-yellow-600"></i>
                             </div>
                         </div>
-                        <div class="text-center py-8">
-                            <i class="fas fa-inbox text-gray-300 text-4xl mb-3"></i>
-                            <p class="text-gray-500">No new notifications</p>
+                        <div class="space-y-3">
+                            <?php if (!$notifications): ?>
+                            <div class="text-center py-8">
+                                <i class="fas fa-inbox text-gray-300 text-4xl mb-3"></i>
+                                <p class="text-gray-500">No new notifications</p>
+                            </div>
+                            <?php else: ?>
+                                <?php foreach (array_slice($notifications, 0, 5) as $n): ?>
+                                <div class="flex items-start p-3 bg-blue-50 rounded-lg">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                                    <div>
+                                        <p class="text-sm text-gray-900 font-medium"><?php echo htmlspecialchars($n['subject'] ?? ''); ?></p>
+                                        <p class="text-xs text-gray-600 mt-1"><?php echo htmlspecialchars(mb_strimwidth($n['message'] ?? '', 0, 120, '…')); ?></p>
+                                        <p class="text-xs text-gray-400 mt-1"><?php echo date('M j, Y g:i A', strtotime($n['created_at'] ?? 'now')); ?></p>
+                                    </div>
+                                </div>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         
+        <!-- CV Builder Card -->
+        <div class="bg-white rounded-2xl shadow-lg p-8 mb-8 scroll-animate">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-5">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center text-white text-3xl flex-shrink-0">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">CV Builder</h2>
+                        <p class="text-gray-600 mt-1">
+                            <?php echo $cvExists
+                                ? 'Your CV is saved. Keep it up to date or print a fresh copy anytime.'
+                                : 'Create a professional CV in minutes — experience, education, skills, and a clean print-ready layout.'; ?>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex gap-3 flex-shrink-0">
+                    <a href="<?php echo url('cv.php'); ?>" class="btn btn-primary px-6 py-3">
+                        <i class="fas fa-edit mr-2"></i><?php echo $cvExists ? 'Edit My CV' : 'Build My CV'; ?>
+                    </a>
+                    <?php if ($cvExists): ?>
+                    <a href="<?php echo url('cv.php?print=1'); ?>" target="_blank" class="btn btn-outline px-6 py-3">
+                        <i class="fas fa-print mr-2"></i>Print / PDF
+                    </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+
         <!-- Getting Started Section -->
         <div class="bg-white rounded-2xl shadow-lg p-8 scroll-animate">
             <h2 class="text-2xl font-bold text-gray-900 mb-6">Getting Started</h2>

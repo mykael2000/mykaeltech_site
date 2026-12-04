@@ -7,43 +7,8 @@ require_once 'includes/config.php';
 
 $pageTitle = 'Our Team';
 
-// Team members - easily expandable
-$teamMembers = [
-    [
-        'name' => CEO_NAME,
-        'role' => CEO_TITLE,
-        'bio' => CEO_BIO,
-        'email' => CEO_EMAIL,
-        'github' => CEO_GITHUB,
-        'linkedin' => CEO_LINKEDIN,
-        'image_placeholder' => 'M',
-        'skills' => ['Leadership', 'Software Architecture', 'Business Strategy', 'Fintech'],
-        'is_ceo' => true,
-    ],
-    // Add more team members below - simply duplicate this structure
-    [
-        'name' => 'Sarah Johnson',
-        'role' => 'Lead Developer',
-        'bio' => 'Full-stack developer with expertise in modern web technologies and cloud solutions.',
-        'email' => 'sarah@mykaeltech.com',
-        'github' => '#',
-        'linkedin' => '#',
-        'image_placeholder' => 'SJ',
-        'skills' => ['React', 'Node.js', 'AWS', 'Docker'],
-        'is_ceo' => false,
-    ],
-    [
-        'name' => 'David Chen',
-        'role' => 'Senior UI/UX Designer',
-        'bio' => 'Creative designer focused on crafting beautiful, user-centered digital experiences.',
-        'email' => 'david@mykaeltech.com',
-        'github' => '#',
-        'linkedin' => '#',
-        'image_placeholder' => 'DC',
-        'skills' => ['UI Design', 'UX Research', 'Figma', 'Prototyping'],
-        'is_ceo' => false,
-    ],
-];
+// Team members - admin-managed via /admin/team.php (falls back to defaults)
+$teamMembers = array_values(array_filter($GLOBALS['team'], 'is_array'));
 
 include 'includes/header/header.php';
 ?>
@@ -66,8 +31,10 @@ include 'includes/header/header.php';
 <!-- CEO Spotlight -->
 <section class="py-20 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <?php 
-        $ceo = array_filter($teamMembers, fn($member) => $member['is_ceo'])[0];
+        <?php
+        $ceos = array_values(array_filter($teamMembers, fn($member) => !empty($member['is_ceo'])));
+        $ceo = $ceos[0] ?? ($teamMembers[0] ?? null);
+        if ($ceo):
         ?>
         <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl shadow-2xl overflow-hidden">
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-0">
@@ -125,6 +92,7 @@ include 'includes/header/header.php';
                 </div>
             </div>
         </div>
+        <?php endif; ?>
     </div>
 </section>
 
@@ -140,7 +108,7 @@ include 'includes/header/header.php';
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <?php 
-            $otherMembers = array_filter($teamMembers, fn($member) => !$member['is_ceo']);
+            $otherMembers = array_filter($teamMembers, fn($member) => empty($member['is_ceo']) && $member !== $ceo);
             foreach ($otherMembers as $index => $member): 
             ?>
             <div class="team-card scroll-animate" style="animation-delay: <?php echo $index * 0.1; ?>s">
@@ -209,34 +177,21 @@ include 'includes/header/header.php';
     </div>
 </section>
 
-<!-- How to Add Team Members -->
+<!-- Manage Team -->
 <section class="py-20 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-8">
             <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
                 <i class="fas fa-users-cog text-brand-primary mr-3"></i>
-                How to Add Team Members
+                Managing the Team
             </h3>
             <div class="space-y-3 text-gray-700">
-                <p class="font-semibold">To add new team members to this page:</p>
+                <p>Team members are managed from the admin panel — no code changes needed.</p>
                 <ol class="list-decimal list-inside space-y-2 ml-4">
-                    <li>Open <code class="bg-white px-2 py-1 rounded border">team.php</code> in your editor</li>
-                    <li>Find the <code class="bg-white px-2 py-1 rounded border">$teamMembers</code> array near the top</li>
-                    <li>Copy one of the existing team member array structures</li>
-                    <li>Update the details:
-                        <ul class="list-disc list-inside ml-6 mt-2 text-sm">
-                            <li>name, role, bio, email</li>
-                            <li>github, linkedin URLs</li>
-                            <li>image_placeholder (initials)</li>
-                            <li>skills array</li>
-                            <li>is_ceo (set to false for regular members)</li>
-                        </ul>
-                    </li>
-                    <li>Save the file and refresh the page</li>
+                    <li>Log in to the <a href="<?php echo url('admin/index.php'); ?>" class="text-brand-primary font-semibold">admin panel</a></li>
+                    <li>Open <strong>Team</strong> in the sidebar</li>
+                    <li>Add, edit, or remove members — changes appear here instantly</li>
                 </ol>
-                <p class="text-sm text-gray-600 mt-4">
-                    <strong>Pro Tip:</strong> You can replace image_placeholder with actual image paths when you have photos.
-                </p>
             </div>
         </div>
     </div>

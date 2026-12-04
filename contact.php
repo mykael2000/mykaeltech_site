@@ -64,29 +64,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Contact FAQ
-$contactFaqs = [
-    [
-        'question' => 'What is the best way to reach you?',
-        'answer' => 'You can reach us through this contact form, email us directly at ' . SITE_EMAIL . ', or call us at ' . SITE_PHONE . '. We typically respond within 24 hours on business days.',
-    ],
-    [
-        'question' => 'Do you offer free consultations?',
-        'answer' => 'Yes! We offer a free initial consultation to discuss your project requirements and explore how we can help. Simply fill out the contact form or schedule a call.',
-    ],
-    [
-        'question' => 'What information should I include in my inquiry?',
-        'answer' => 'Please provide details about your project, timeline, budget range, and any specific requirements. The more information you share, the better we can prepare for our conversation.',
-    ],
-    [
-        'question' => 'How quickly will you respond?',
-        'answer' => 'We aim to respond to all inquiries within 24 hours during business days. For urgent matters, please call us directly.',
-    ],
-    [
-        'question' => 'Do you work with international clients?',
-        'answer' => 'Yes, we work with clients globally. We have experience working across different time zones and can accommodate virtual meetings.',
-    ],
-];
+// Contact FAQ - admin-managed via /admin/faqs.php
+$contactFaqs = array_values(array_filter($GLOBALS['faqs'], fn($f) => in_array($f['page'] ?? 'all', ['contact', 'all'], true)));
+if (!$contactFaqs) {
+    $contactFaqs = [['question' => 'How can I reach you?', 'answer' => 'Use the form above or email ' . SITE_EMAIL . '. We typically respond within 24 hours.']];
+}
 
 include 'includes/header/header.php';
 ?>
@@ -286,11 +268,11 @@ include 'includes/header/header.php';
             <?php foreach ($contactFaqs as $index => $faq): ?>
             <div class="accordion-item scroll-animate" style="animation-delay: <?php echo $index * 0.1; ?>s">
                 <button class="accordion-header">
-                    <span class="text-lg font-semibold text-gray-900"><?php echo $faq['question']; ?></span>
+                    <span class="text-lg font-semibold text-gray-900"><?php echo htmlspecialchars($faq['question'] ?? ''); ?></span>
                     <i class="fas fa-chevron-down accordion-icon transition-transform duration-300 text-brand-primary"></i>
                 </button>
                 <div class="accordion-content">
-                    <p class="text-gray-700"><?php echo $faq['answer']; ?></p>
+                    <p class="text-gray-700"><?php echo htmlspecialchars($faq['answer'] ?? ''); ?></p>
                 </div>
             </div>
             <?php endforeach; ?>

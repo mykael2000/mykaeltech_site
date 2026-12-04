@@ -9,9 +9,9 @@
     <!-- Footer -->
     <footer class="bg-gray-900 text-white mt-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
                 <!-- Company Info -->
-                <div class="col-span-1 md:col-span-2">
+                <div class="col-span-1 md:col-span-2 lg:col-span-2">
                     <div class="flex items-center space-x-3 mb-4">
                         <img src="<?php echo SITE_LOGO; ?>" alt="<?php echo SITE_NAME; ?> Logo" class="h-10 w-10">
                         <h3 class="text-2xl font-bold"><?php echo SITE_NAME; ?></h3>
@@ -51,6 +51,32 @@
                     </ul>
                 </div>
                 
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 text-sm mb-3">Get product updates and tech tips. No spam.</p>
+                    <?php
+                    $nlStatus = $_GET['newsletter'] ?? '';
+                    $nlMsgs = [
+                        'added' => ['success', 'Thanks for subscribing! Check your inbox soon.'],
+                        'updated' => ['success', 'You\'re already subscribed — welcome back!'],
+                        'removed' => ['success', 'You have been unsubscribed.'],
+                        'invalid' => ['error', 'Please enter a valid email address.'],
+                    ];
+                    if (isset($nlMsgs[$nlStatus])): [$nlType, $nlMsg] = $nlMsgs[$nlStatus]; ?>
+                    <div class="alert alert-<?php echo $nlType; ?> mb-3" style="padding:0.6rem 0.8rem;font-size:0.85rem;">
+                        <i class="fas <?php echo $nlType === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'; ?> mr-1"></i><?php echo $nlMsg; ?>
+                    </div>
+                    <?php endif; ?>
+                    <form method="POST" action="<?php echo url('newsletter.php'); ?>" style="display:flex;gap:0.5rem;">
+                        <input type="hidden" name="redirect" value="<?php echo e(basename($_SERVER['PHP_SELF'] ?? 'index.php')); ?>">
+                        <input type="email" name="email" required placeholder="Your email" class="form-input" style="padding:0.55rem 0.8rem;font-size:0.88rem;">
+                        <button type="submit" class="btn btn-primary" style="padding:0.55rem 1rem;white-space:nowrap;" aria-label="Subscribe">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
                 <!-- Contact Info -->
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Contact Us</h4>

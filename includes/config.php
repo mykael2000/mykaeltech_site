@@ -188,10 +188,16 @@ $GLOBALS['stats'] = [
 ];
 
 // Collections are overridable by admin-managed JSON files in /data/site/
+require_once __DIR__ . '/content_defaults.php';
 $GLOBALS['services'] = load_collection('services', $GLOBALS['services']);
 $GLOBALS['technologies'] = load_collection('technologies', $GLOBALS['technologies']);
 $GLOBALS['testimonials'] = load_collection('testimonials', $GLOBALS['testimonials']);
 $GLOBALS['stats'] = load_collection('stats', $GLOBALS['stats']);
+$GLOBALS['homepage'] = load_json('homepage', default_homepage());
+$GLOBALS['banners'] = load_collection('banners', default_banners());
+$GLOBALS['faqs'] = load_collection('faqs', default_faqs());
+$GLOBALS['team'] = load_collection('team', default_team());
+$GLOBALS['projects'] = load_collection('projects', default_projects());
 
 // Helper function to get current page
 function getCurrentPage() {

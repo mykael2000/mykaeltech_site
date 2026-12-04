@@ -7,75 +7,18 @@ require_once 'includes/config.php';
 
 $pageTitle = 'Portfolio';
 
-// Portfolio projects - can be updated manually or fetched from GitHub API
-$projects = [
-    [
-        'name' => 'Mykaeltech Website',
-        'description' => 'Modern PHP-based company website with TailwindCSS, featuring authentication, services showcase, and portfolio.',
-        'tech_stack' => ['PHP', 'TailwindCSS', 'JavaScript'],
-        'category' => 'web',
-        'github_url' => 'https://github.com/mykael2000/mykaeltech_site',
-        'demo_url' => '',
-        'image' => asset('logo.png'),
-        'stars' => 0,
-        'forks' => 0,
-    ],
-    [
-        'name' => 'E-Commerce Platform',
-        'description' => 'Full-featured e-commerce solution with payment integration, inventory management, and admin dashboard.',
-        'tech_stack' => ['Laravel', 'Vue.js', 'MySQL'],
-        'category' => 'web',
-        'github_url' => '#',
-        'demo_url' => '#',
-        'image' => asset('logo.png'),
-        'stars' => 45,
-        'forks' => 12,
-    ],
-    [
-        'name' => 'Fintech Dashboard',
-        'description' => 'Real-time financial analytics dashboard with data visualization and reporting capabilities.',
-        'tech_stack' => ['React', 'Node.js', 'MongoDB'],
-        'category' => 'fintech',
-        'github_url' => '#',
-        'demo_url' => '#',
-        'image' => asset('logo.png'),
-        'stars' => 78,
-        'forks' => 23,
-    ],
-    [
-        'name' => 'Cloud Infrastructure Automation',
-        'description' => 'Infrastructure as Code solution for AWS deployment with automated scaling and monitoring.',
-        'tech_stack' => ['Terraform', 'AWS', 'Python'],
-        'category' => 'cloud',
-        'github_url' => '#',
-        'demo_url' => '',
-        'image' => asset('logo.png'),
-        'stars' => 34,
-        'forks' => 8,
-    ],
-    [
-        'name' => 'Mobile Banking App',
-        'description' => 'Secure mobile banking application with biometric authentication and real-time transactions.',
-        'tech_stack' => ['React Native', 'Node.js', 'PostgreSQL'],
-        'category' => 'mobile',
-        'github_url' => '#',
-        'demo_url' => '#',
-        'image' => asset('logo.png'),
-        'stars' => 92,
-        'forks' => 31,
-    ],
-    [
-        'name' => 'Design System Library',
-        'description' => 'Comprehensive UI component library with accessibility features and documentation.',
-        'tech_stack' => ['React', 'TypeScript', 'Storybook'],
-        'category' => 'design',
-        'github_url' => '#',
-        'demo_url' => '#',
-        'image' => asset('logo.png'),
-        'stars' => 156,
-        'forks' => 42,
-    ],
-];
+// Portfolio projects - admin-managed via /admin/projects.php
+$projects = array_values(array_filter($GLOBALS['projects'], 'is_array'));
+$defaultProjectImage = asset('logo.png');
+foreach ($projects as &$p) {
+    if (empty($p['image'])) {
+        $p['image'] = $defaultProjectImage;
+    }
+    $p['tech_stack'] = $p['tech_stack'] ?? [];
+    $p['stars'] = (int) ($p['stars'] ?? 0);
+    $p['forks'] = (int) ($p['forks'] ?? 0);
+}
+unset($p);
 
 include 'includes/header/header.php';
 ?>
@@ -102,21 +45,17 @@ include 'includes/header/header.php';
             <button class="filter-btn active" data-filter="all">
                 All Projects
             </button>
-            <button class="filter-btn" data-filter="web">
-                Web Development
+            <?php
+            $filterLabels = ['web' => 'Web Development', 'mobile' => 'Mobile Apps', 'fintech' => 'Fintech', 'cloud' => 'Cloud Solutions', 'design' => 'Design Systems', 'other' => 'Other'];
+            $presentCats = [];
+            foreach ($projects as $p) { $presentCats[$p['category'] ?? 'web'] = true; }
+            foreach ($filterLabels as $cat => $lbl):
+                if (!isset($presentCats[$cat])) continue;
+            ?>
+            <button class="filter-btn" data-filter="<?php echo htmlspecialchars($cat); ?>">
+                <?php echo htmlspecialchars($lbl); ?>
             </button>
-            <button class="filter-btn" data-filter="mobile">
-                Mobile Apps
-            </button>
-            <button class="filter-btn" data-filter="fintech">
-                Fintech
-            </button>
-            <button class="filter-btn" data-filter="cloud">
-                Cloud Solutions
-            </button>
-            <button class="filter-btn" data-filter="design">
-                Design Systems
-            </button>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
@@ -235,31 +174,21 @@ include 'includes/header/header.php';
     </div>
 </section>
 
-<!-- How to Update Section -->
+<!-- Manage Portfolio -->
 <section class="py-20 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-8">
             <h3 class="text-2xl font-bold text-gray-900 mb-4 flex items-center">
                 <i class="fas fa-info-circle text-brand-primary mr-3"></i>
-                How to Update Portfolio
+                Managing the Portfolio
             </h3>
             <div class="space-y-3 text-gray-700">
-                <p class="font-semibold">To add new projects to this portfolio:</p>
+                <p>Projects are managed from the admin panel — no code changes needed.</p>
                 <ol class="list-decimal list-inside space-y-2 ml-4">
-                    <li>Open <code class="bg-white px-2 py-1 rounded border">portfolio.php</code> in your editor</li>
-                    <li>Find the <code class="bg-white px-2 py-1 rounded border">$projects</code> array near the top</li>
-                    <li>Add a new array element with your project details:
-                        <ul class="list-disc list-inside ml-6 mt-2 text-sm">
-                            <li>name, description, tech_stack, category</li>
-                            <li>github_url, demo_url, image path</li>
-                            <li>stars and forks count</li>
-                        </ul>
-                    </li>
-                    <li>Save the file and refresh the page</li>
+                    <li>Log in to the <a href="<?php echo url('admin/index.php'); ?>" class="text-brand-primary font-semibold">admin panel</a></li>
+                    <li>Open <strong>Projects</strong> in the sidebar</li>
+                    <li>Add, edit, or remove works — tick "Featured" to also show them on the homepage</li>
                 </ol>
-                <p class="text-sm text-gray-600 mt-4">
-                    <strong>Future Enhancement:</strong> This can be upgraded to fetch repositories directly from the GitHub API for automatic updates.
-                </p>
             </div>
         </div>
     </div>

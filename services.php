@@ -8,29 +8,8 @@ require_once 'includes/config.php';
 $pageTitle = 'Services';
 $services = $GLOBALS['services'];
 
-// FAQ data
-$faqs = [
-    [
-        'question' => 'How long does a typical project take?',
-        'answer' => 'Project timelines vary based on scope and complexity. A simple website might take 2-4 weeks, while complex enterprise solutions can take 3-6 months. We provide detailed timeline estimates during our consultation phase.',
-    ],
-    [
-        'question' => 'Do you offer ongoing support and maintenance?',
-        'answer' => 'Yes! We offer comprehensive maintenance and support packages to ensure your systems run smoothly. Our packages include monitoring, updates, bug fixes, and technical support.',
-    ],
-    [
-        'question' => 'What is your pricing structure?',
-        'answer' => 'We offer flexible pricing based on project scope. You can choose from fixed-price projects, hourly rates, or monthly retainers. We provide detailed quotes after understanding your requirements.',
-    ],
-    [
-        'question' => 'Can you work with our existing team?',
-        'answer' => 'Absolutely! We excel at collaboration and can seamlessly integrate with your existing team, whether you need additional resources or specialized expertise.',
-    ],
-    [
-        'question' => 'Do you provide training for our staff?',
-        'answer' => 'Yes, we offer comprehensive training programs tailored to your team\'s needs. This includes technical training, user training, and ongoing support materials.',
-    ],
-];
+// FAQ data - admin-managed via /admin/faqs.php
+$faqs = array_values(array_filter($GLOBALS['faqs'], fn($f) => in_array($f['page'] ?? 'all', ['services', 'all'], true)));
 
 include 'includes/header/header.php';
 ?>
@@ -207,11 +186,11 @@ include 'includes/header/header.php';
             <?php foreach ($faqs as $index => $faq): ?>
             <div class="accordion-item scroll-animate" style="animation-delay: <?php echo $index * 0.1; ?>s">
                 <button class="accordion-header">
-                    <span class="text-lg font-semibold text-gray-900"><?php echo $faq['question']; ?></span>
+                    <span class="text-lg font-semibold text-gray-900"><?php echo htmlspecialchars($faq['question'] ?? ''); ?></span>
                     <i class="fas fa-chevron-down accordion-icon transition-transform duration-300 text-brand-primary"></i>
                 </button>
                 <div class="accordion-content">
-                    <p class="text-gray-700"><?php echo $faq['answer']; ?></p>
+                    <p class="text-gray-700"><?php echo htmlspecialchars($faq['answer'] ?? ''); ?></p>
                 </div>
             </div>
             <?php endforeach; ?>
