@@ -40,6 +40,7 @@
                                     <?php echo e($exp->is_current ? 'Present' : (optional($exp->end_date)->format('M Y') ?? '?')); ?>
 
                                 </p>
+                                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($exp->is_current): ?><p class="mt-0.5 text-xs font-semibold text-emerald-400">● Current</p><?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($exp->description): ?><p class="mt-2 text-sm text-slate-400"><?php echo e(Str::limit($exp->description, 180)); ?></p><?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                             </div>
                             <form method="POST" action="<?php echo e(route('dashboard.cv.experience.delete', $exp)); ?>">
@@ -95,7 +96,7 @@
                         <div class="flex items-start justify-between gap-4 rounded-xl border border-white/10 bg-ink-800/60 p-4">
                             <div>
                                 <p class="font-semibold text-white"><?php echo e($edu->degree ?? 'Study'); ?> <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($edu->field): ?>· <?php echo e($edu->field); ?> <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?></p>
-                                <p class="mt-0.5 text-xs text-slate-500"><?php echo e($edu->institution); ?> · <?php echo e($edu->start_year ?? '?'); ?>–<?php echo e($edu->end_year ?? '?'); ?></p>
+                                <p class="mt-0.5 text-xs text-slate-500"><?php echo e($edu->institution); ?> · <?php echo e($edu->start_year ?? '?'); ?>–<?php echo e($edu->is_current ? 'Present' : ($edu->end_year ?? '?')); ?></p>
                                 <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php if($edu->description): ?><p class="mt-2 text-sm text-slate-400"><?php echo e(Str::limit($edu->description, 160)); ?></p><?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                             </div>
                             <form method="POST" action="<?php echo e(route('dashboard.cv.education.delete', $edu)); ?>">
@@ -123,6 +124,10 @@
                         <input type="number" name="end_year" placeholder="To (year)" min="1950" max="2100"
                                class="rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none">
                     </div>
+                    <label class="flex items-center gap-2 text-sm text-slate-400 sm:col-span-2">
+                        <input type="checkbox" name="is_current" value="1" class="h-4 w-4 rounded border-white/20 bg-ink-800 text-brand-500">
+                        I currently study here
+                    </label>
                     <button class="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 sm:w-fit">+ Add education</button>
                 </form>
             </div>
@@ -268,4 +273,4 @@
 <?php $component = $__componentOriginal9ac128a9029c0e4701924bd2d73d7f54; ?>
 <?php unset($__componentOriginal9ac128a9029c0e4701924bd2d73d7f54); ?>
 <?php endif; ?>
-<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views/dashboard/cv.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views\dashboard\cv.blade.php ENDPATH**/ ?>

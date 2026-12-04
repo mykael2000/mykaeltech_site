@@ -94,7 +94,7 @@
                                 <tr>
                                     <td class="left">
                                         <div class="item-title">{{ $exp->position }}</div>
-                                        <div class="item-sub">{{ $exp->company }}@if($exp->is_current) &mdash; Present @endif</div>
+                                        <div class="item-sub">{{ $exp->company }}</div>
                                     </td>
                                     <td class="item-meta" style="width:110px;">
                                         @if ($exp->start_date){{ optional($exp->start_date)->format('M Y') }}@endif
@@ -123,7 +123,9 @@
                                         <div class="item-sub">{{ $edu->institution }}</div>
                                     </td>
                                     <td class="item-meta" style="width:110px;">
-                                        @if ($edu->start_year || $edu->end_year){{ $edu->start_year ?? '' }}@if($edu->start_year && $edu->end_year) &ndash; @endif{{ $edu->end_year ?? '' }}@endif
+                                        @if ($edu->start_year || $edu->is_current || $edu->end_year)
+                                            {{ $edu->start_year ?? '' }}@if($edu->start_year && ($edu->end_year || $edu->is_current)) &ndash; @endif{{ $edu->is_current ? 'Present' : ($edu->end_year ?? '') }}
+                                        @endif
                                     </td>
                                 </tr>
                             </table>
@@ -186,6 +188,7 @@
         </div>
     </div>
 
+    @if (! ($printable ?? false))
     <div class="toolbar no-print">
         <div class="left"><a class="ghost" href="{{ url('/') }}">&larr; mykaeltech</a></div>
         <div class="right">
@@ -198,5 +201,6 @@
             <button onclick="window.print()">&#128424; Print</button>
         </div>
     </div>
+    @endif
 </body>
 </html>

@@ -72,12 +72,18 @@ class DashboardController extends Controller
     }
 
     public const PRESET_SKILLS = [
-        'Programming' => ['PHP', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'Go', 'Rust', 'C++', 'Ruby', 'Swift', 'Kotlin'],
-        'Frontend' => ['HTML/CSS', 'React', 'Vue.js', 'Angular', 'Tailwind CSS', 'Bootstrap', 'Sass', 'Next.js'],
-        'Backend' => ['Laravel', 'Node.js', 'Django', 'Flask', 'Express', 'ASP.NET', 'Spring Boot', 'REST APIs', 'GraphQL', 'Microservices'],
-        'Databases' => ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'SQL Server', 'Oracle', 'Firebase'],
-        'Tools & Cloud' => ['Git', 'GitHub', 'Docker', 'AWS', 'Azure', 'Google Cloud', 'Linux', 'CI/CD', 'Figma', 'Jira', 'Agile/Scrum'],
-        'Other' => ['UI/UX Design', 'Cybersecurity', 'DevOps', 'Testing (PHPUnit/Jest)', 'Accounting', 'Bookkeeping', 'QuickBooks', 'Excel', 'Project Management', 'Technical Support', 'Teaching/Mentoring', 'Digital Marketing'],
+        'Programming' => ['PHP', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'Go', 'Rust', 'C++', 'Ruby', 'Swift', 'Kotlin', 'Dart', 'Scala', 'Lua', 'Shell Scripting'],
+        'Frontend' => ['HTML/CSS', 'React', 'Vue.js', 'Angular', 'Svelte', 'Tailwind CSS', 'Bootstrap', 'Sass', 'Next.js', 'Nuxt', 'jQuery', 'Responsive Design', 'Web Accessibility (WCAG)'],
+        'Backend' => ['Laravel', 'Node.js', 'Django', 'Flask', 'Express', 'ASP.NET', 'Spring Boot', 'NestJS', 'Ruby on Rails', 'REST APIs', 'GraphQL', 'gRPC', 'Microservices', 'WebSockets', 'OAuth/JWT', 'Webhooks'],
+        'Databases' => ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'SQL Server', 'Oracle', 'Firebase', 'Supabase', 'DynamoDB', 'Elasticsearch', 'Database Design', 'Query Optimization'],
+        'Mobile' => ['Flutter', 'React Native', 'Android (Kotlin)', 'iOS (Swift)', 'Progressive Web Apps'],
+        'Tools & Cloud' => ['Git', 'GitHub', 'GitLab', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'Google Cloud', 'Vercel', 'Netlify', 'Linux', 'CI/CD', 'Terraform', 'Nginx', 'Figma', 'Jira', 'Trello', 'Slack', 'Agile/Scrum', 'Scrum Master'],
+        'Testing & Security' => ['PHPUnit', 'Jest', 'Cypress', 'Playwright', 'Selenium', 'Penetration Testing', 'OWASP', 'Cybersecurity', 'Network Security', 'Ethical Hacking', 'SIEM', 'Incident Response', 'Risk Assessment'],
+        'Data & AI' => ['Data Analysis', 'Power BI', 'Tableau', 'Excel (Advanced)', 'SQL Reporting', 'Machine Learning', 'TensorFlow', 'PyTorch', 'OpenAI API', 'Prompt Engineering', 'Chatbots', 'Data Visualization', 'ETL Pipelines', 'Statistics'],
+        'Soft Skills' => ['Communication', 'Leadership', 'Teamwork', 'Problem Solving', 'Critical Thinking', 'Time Management', 'Adaptability', 'Creativity', 'Emotional Intelligence', 'Negotiation', 'Conflict Resolution', 'Mentoring', 'Public Speaking', 'Decision Making', 'Customer Service', 'Networking', 'Presentation Skills', 'Attention to Detail', 'Stress Management', 'Cultural Awareness'],
+        'Business & Finance' => ['Accounting', 'Bookkeeping', 'QuickBooks', 'Xero', 'Payroll', 'Financial Analysis', 'Budgeting', 'Tax Preparation', 'Audit Support', 'Project Management', 'Business Analysis', 'Entrepreneurship', 'Sales', 'Marketing Strategy', 'Digital Marketing', 'SEO', 'Social Media Management', 'Copywriting', 'Supply Chain', 'Inventory Management', 'Customer Relationship Management (CRM)', 'ERP Systems', 'Teaching/Mentoring', 'Curriculum Development', 'Technical Support', 'Technical Writing', 'Research', 'Grant Writing', 'Event Planning', 'Graphic Design', 'Content Creation', 'Translation', 'Office Administration', 'Recruitment', 'Human Resources', 'Legal Research', 'Healthcare Administration', 'Nutrition', 'Fitness Training'],
+        'Design & Media' => ['UI/UX Design', 'Graphic Design', 'Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe Premiere Pro', 'Video Editing', 'Photography', 'Videography', 'Music Production', 'Sound Design', '3D Modeling', 'Interior Design', 'Fashion Design', 'Architecture', 'Writing', 'Editing', 'Journalism', 'Blogging', 'Public Relations'],
+        'Engineering & Trades' => ['Civil Engineering', 'Mechanical Engineering', 'Electrical Engineering', 'Electronics', 'HVAC', 'Plumbing', 'Carpentry', 'Welding', 'Automotive Repair', 'Machinery Operation', 'Construction Management', 'Surveying', 'Agriculture', 'Animal Care', 'Beauty & Cosmetology', 'Culinary Arts', 'Hospitality Management', 'Real Estate', 'Logistics', 'Warehouse Operations', 'Driving', 'Security Services', 'Cleaning Services', 'Childcare', 'Elder Care', 'Social Work'],
     ];
 
     public function updateSkills(Request $request): RedirectResponse
@@ -136,8 +142,14 @@ class DashboardController extends Controller
             'field' => ['nullable', 'string', 'max:160'],
             'start_year' => ['nullable', 'digits:4', 'integer', 'min:1950', 'max:2100'],
             'end_year' => ['nullable', 'digits:4', 'integer', 'min:1950', 'max:2100'],
+            'is_current' => ['nullable', 'boolean'],
             'description' => ['nullable', 'string', 'max:1000'],
         ]);
+
+        $validated['is_current'] = $request->boolean('is_current');
+        if ($validated['is_current']) {
+            $validated['end_year'] = null;
+        }
 
         $member->educations()->create($validated);
 

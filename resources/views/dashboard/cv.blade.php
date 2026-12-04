@@ -30,6 +30,7 @@
                                     {{ optional($exp->start_date)->format('M Y') ?? '?' }} –
                                     {{ $exp->is_current ? 'Present' : (optional($exp->end_date)->format('M Y') ?? '?') }}
                                 </p>
+                                @if ($exp->is_current)<p class="mt-0.5 text-xs font-semibold text-emerald-400">● Current</p>@endif
                                 @if ($exp->description)<p class="mt-2 text-sm text-slate-400">{{ Str::limit($exp->description, 180) }}</p>@endif
                             </div>
                             <form method="POST" action="{{ route('dashboard.cv.experience.delete', $exp) }}">
@@ -85,7 +86,7 @@
                         <div class="flex items-start justify-between gap-4 rounded-xl border border-white/10 bg-ink-800/60 p-4">
                             <div>
                                 <p class="font-semibold text-white">{{ $edu->degree ?? 'Study' }} @if($edu->field)· {{ $edu->field }} @endif</p>
-                                <p class="mt-0.5 text-xs text-slate-500">{{ $edu->institution }} · {{ $edu->start_year ?? '?' }}–{{ $edu->end_year ?? '?' }}</p>
+                                <p class="mt-0.5 text-xs text-slate-500">{{ $edu->institution }} · {{ $edu->start_year ?? '?' }}–{{ $edu->is_current ? 'Present' : ($edu->end_year ?? '?') }}</p>
                                 @if ($edu->description)<p class="mt-2 text-sm text-slate-400">{{ Str::limit($edu->description, 160) }}</p>@endif
                             </div>
                             <form method="POST" action="{{ route('dashboard.cv.education.delete', $edu) }}">
@@ -113,6 +114,10 @@
                         <input type="number" name="end_year" placeholder="To (year)" min="1950" max="2100"
                                class="rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none">
                     </div>
+                    <label class="flex items-center gap-2 text-sm text-slate-400 sm:col-span-2">
+                        <input type="checkbox" name="is_current" value="1" class="h-4 w-4 rounded border-white/20 bg-ink-800 text-brand-500">
+                        I currently study here
+                    </label>
                     <button class="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 sm:w-fit">+ Add education</button>
                 </form>
             </div>

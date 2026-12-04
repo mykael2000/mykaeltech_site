@@ -10,7 +10,11 @@ class Education extends Model
 
     protected $fillable = [
         'community_member_id', 'institution', 'degree', 'field',
-        'start_year', 'end_year', 'description', 'sort_order',
+        'start_year', 'end_year', 'is_current', 'description', 'sort_order',
+    ];
+
+    protected $casts = [
+        'is_current' => 'boolean',
     ];
 
     public function member()
