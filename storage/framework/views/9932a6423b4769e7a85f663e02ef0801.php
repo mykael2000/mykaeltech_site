@@ -50,4 +50,4 @@ unset($__defined_vars, $__key, $__value); ?>
         </span>
     <?php endif; ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
 </span>
-<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views\components\logo.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views/components/logo.blade.php ENDPATH**/ ?>

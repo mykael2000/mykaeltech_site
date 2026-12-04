@@ -37,7 +37,14 @@ jobs:
           composer clear-cache
 
       - name: Install Composer dependencies
-        run: composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+        run: |
+          for i in 1 2 3; do
+            composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader && exit 0
+            echo "::warning::composer install failed (attempt $i/3) — retrying after cache clear"
+            composer clear-cache
+            sleep 10
+          done
+          exit 1
 
       - name: Remove deploy-only files
         run: |

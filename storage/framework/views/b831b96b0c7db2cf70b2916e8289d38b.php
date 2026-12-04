@@ -256,4 +256,4 @@
 </html>
 
 
-<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views\layouts\app.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views/layouts/app.blade.php ENDPATH**/ ?>
