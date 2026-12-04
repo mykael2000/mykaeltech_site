@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminContentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdminMarketplaceController;
 use App\Http\Controllers\AuthController;
@@ -83,6 +84,12 @@ Route::middleware(['auth', App\Http\Middleware\EnsureAdmin::class])
         Route::post('/mail', [AdminController::class, 'sendBulkMail'])->name('mail.send');
 
         // Marketplace admin
+        Route::get('/content/{resource}', [AdminContentController::class, 'index'])->name('resource.index');
+        Route::get('/content/{resource}/create', [AdminContentController::class, 'create'])->name('resource.create');
+        Route::post('/content/{resource}', [AdminContentController::class, 'store'])->name('resource.store');
+        Route::get('/content/{resource}/{id}/edit', [AdminContentController::class, 'edit'])->name('resource.edit');
+        Route::put('/content/{resource}/{id}', [AdminContentController::class, 'update'])->name('resource.update');
+        Route::delete('/content/{resource}/{id}', [AdminContentController::class, 'destroy'])->name('resource.destroy');
         Route::get('/marketplace', [AdminMarketplaceController::class, 'dashboard'])->name('marketplace.dashboard');
         Route::get('/marketplace/categories', [AdminMarketplaceController::class, 'categories'])->name('marketplace.categories');
         Route::post('/marketplace/categories', [AdminMarketplaceController::class, 'storeCategory'])->name('marketplace.categories.store');

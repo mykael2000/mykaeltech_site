@@ -51,6 +51,9 @@
                             <a href="{{ route('dashboard') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"><i data-lucide="layout-dashboard" class="h-4 w-4"></i>Dashboard</a>
                             <a href="{{ route('dashboard.profile') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"><i data-lucide="user" class="h-4 w-4"></i>Profile</a>
                             <a href="{{ route('dashboard.cv') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"><i data-lucide="shield-check" class="h-4 w-4"></i>CV generator</a>
+                            @if (auth()->user()->is_admin)
+                                <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-indigo-300 transition hover:bg-white/5 hover:text-white"><i data-lucide="settings" class="h-4 w-4"></i>Admin panel</a>
+                            @endif
                             <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="flex w-full items-center gap-2 px-4 py-2.5 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white"><i data-lucide="log-out" class="h-4 w-4"></i>Log out</button></form>
                         </div>
                     </div>
@@ -92,6 +95,9 @@
                 </form>
                 @auth
                     <a href="{{ route('dashboard') }}" @click="mobileOpen = false" class="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Dashboard</a>
+                    @if (auth()->user()->is_admin)
+                        <a href="{{ route('admin.dashboard') }}" @click="mobileOpen = false" class="rounded-lg px-3 py-2.5 text-sm font-medium text-indigo-300 transition hover:bg-white/5 hover:text-white">⚙ Admin panel</a>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-300 transition hover:bg-white/5 hover:text-white">Log out</button>

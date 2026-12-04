@@ -34,6 +34,15 @@ return [
         'twitter_handle' => '@mykaeltech',
         'analytics_id' => env('GOOGLE_ANALYTICS_ID', ''),
     ],
+    'resources' => [
+        'services'     => ['label' => 'Services',          'icon' => '🧩'],
+        'projects'     => ['label' => 'Portfolio',         'icon' => '💼'],
+        'posts'        => ['label' => 'Learn posts',       'icon' => '📝'],
+        'events'       => ['label' => 'Events',            'icon' => '📅'],
+        'team'         => ['label' => 'Team members',      'icon' => '👥'],
+        'testimonials' => ['label' => 'Testimonials',       'icon' => '💬'],
+        'tech-facts'   => ['label' => 'Tech facts',        'icon' => '🤖'],
+    ],
     'admin' => [
         'name' => 'MykaelTech Admin', 'dark_mode' => true,
         'nav' => [
