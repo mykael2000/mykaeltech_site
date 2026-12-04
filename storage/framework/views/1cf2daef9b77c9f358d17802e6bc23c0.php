@@ -51,7 +51,7 @@
 <?php endif; ?></a>
 
             <div class="hidden items-center gap-1 md:flex">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = ['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'team' => 'Team', 'contact' => 'Contact']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $route => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = ['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'marketplace' => 'Marketplace', 'team' => 'Team', 'contact' => 'Contact']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $route => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route($route)); ?>" data-nav-link
                        class="rounded-lg px-3 py-2 text-sm font-medium transition <?php echo e(request()->routeIs($route.'*') ? 'active text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'); ?>"><?php echo e($label); ?></a>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
@@ -101,7 +101,7 @@
              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 -translate-y-2"
              x-cloak style="display:none" class="border-t border-white/5 bg-ink-950/95 backdrop-blur-lg md:hidden">
             <div class="page-shell flex flex-col gap-1 py-4">
-                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = ['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'team' => 'Team', 'contact' => 'Contact']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $route => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = ['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'marketplace' => 'Marketplace', 'team' => 'Team', 'contact' => 'Contact']; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $route => $label): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a href="<?php echo e(route($route)); ?>" @click="mobileOpen = false" data-nav-link class="rounded-lg px-3 py-2.5 text-sm font-medium transition <?php echo e(request()->routeIs($route.'*') ? 'active text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white'); ?>"><?php echo e($label); ?></a>
                 <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
                 <div class="my-2 border-t border-white/5"></div>
@@ -216,6 +216,7 @@
                     <li><a href="<?php echo e(route('portfolio')); ?>" class="text-slate-400 transition hover:text-white">Portfolio</a></li>
                     <li><a href="<?php echo e(route('learn')); ?>" class="text-slate-400 transition hover:text-white">Learn</a></li>
                     <li><a href="<?php echo e(route('community')); ?>" class="text-slate-400 transition hover:text-white">Community</a></li>
+                    <li><a href="<?php echo e(route('marketplace')); ?>" class="text-slate-400 transition hover:text-white">Marketplace</a></li>
                 </ul>
             </div>
 

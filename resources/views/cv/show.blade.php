@@ -99,7 +99,7 @@
                                     <td class="item-meta" style="width:110px;">
                                         @if ($exp->start_date){{ optional($exp->start_date)->format('M Y') }}@endif
                                         @if ($exp->start_date && ($exp->end_date || $exp->is_current)) &ndash; @endif
-                                        @if ($exp->is_current)Present@elseif($exp->end_date){{ optional($exp->end_date)->format('M Y') }}@endif
+                                        @if ($exp->is_current) Present @elseif($exp->end_date) {{ optional($exp->end_date)->format('M Y') }} @endif
                                     </td>
                                 </tr>
                             </table>

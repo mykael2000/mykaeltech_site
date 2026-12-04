@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminMarketplaceController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CvController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MarketplaceController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +25,19 @@ Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::post('/newsletter', [NewsletterController::class, 'subscribe'])->name('newsletter.subscribe');
 Route::get('/search', [PageController::class, 'search'])->name('search');
+
+// ---------- Marketplace ----------
+Route::get('/marketplace', [MarketplaceController::class, 'index'])->name('marketplace');
+Route::get('/marketplace/product/{slug}', [MarketplaceController::class, 'product'])->name('marketplace.product');
+Route::get('/marketplace/cart', [MarketplaceController::class, 'cart'])->name('marketplace.cart');
+Route::post('/marketplace/cart', [MarketplaceController::class, 'addToCart'])->name('marketplace.cart.add');
+Route::post('/marketplace/cart/update', [MarketplaceController::class, 'updateCart'])->name('marketplace.cart.update');
+Route::delete('/marketplace/cart/{product}', [MarketplaceController::class, 'removeFromCart'])->name('marketplace.cart.remove');
+Route::get('/marketplace/checkout', [MarketplaceController::class, 'checkout'])->name('marketplace.checkout');
+Route::post('/marketplace/checkout', [MarketplaceController::class, 'placeOrder'])->name('marketplace.checkout.place');
+Route::get('/marketplace/paystack/callback', [MarketplaceController::class, 'paystackCallback'])->name('marketplace.paystack.callback');
+Route::post('/marketplace/paystack/webhook', [MarketplaceController::class, 'paystackWebhook'])->name('marketplace.paystack.webhook');
+Route::get('/marketplace/order/{orderNumber}', [MarketplaceController::class, 'order'])->name('marketplace.order');
 
 // ---------- Public CV ----------
 Route::get('/cv/{username}', [CvController::class, 'show'])->name('cv.show');
@@ -66,6 +81,24 @@ Route::middleware(['auth', App\Http\Middleware\EnsureAdmin::class])
         Route::put('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
         Route::get('/mail', [AdminController::class, 'mailForm'])->name('mail');
         Route::post('/mail', [AdminController::class, 'sendBulkMail'])->name('mail.send');
+
+        // Marketplace admin
+        Route::get('/marketplace', [AdminMarketplaceController::class, 'dashboard'])->name('marketplace.dashboard');
+        Route::get('/marketplace/categories', [AdminMarketplaceController::class, 'categories'])->name('marketplace.categories');
+        Route::post('/marketplace/categories', [AdminMarketplaceController::class, 'storeCategory'])->name('marketplace.categories.store');
+        Route::put('/marketplace/categories/{category}', [AdminMarketplaceController::class, 'updateCategory'])->name('marketplace.categories.update');
+        Route::delete('/marketplace/categories/{category}', [AdminMarketplaceController::class, 'destroyCategory'])->name('marketplace.categories.destroy');
+        Route::get('/marketplace/products', [AdminMarketplaceController::class, 'products'])->name('marketplace.products');
+        Route::post('/marketplace/products', [AdminMarketplaceController::class, 'storeProduct'])->name('marketplace.products.store');
+        Route::put('/marketplace/products/{product}', [AdminMarketplaceController::class, 'updateProduct'])->name('marketplace.products.update');
+        Route::delete('/marketplace/products/{product}', [AdminMarketplaceController::class, 'destroyProduct'])->name('marketplace.products.destroy');
+        Route::get('/marketplace/shipping', [AdminMarketplaceController::class, 'shippingRates'])->name('marketplace.shipping');
+        Route::post('/marketplace/shipping', [AdminMarketplaceController::class, 'storeShippingRate'])->name('marketplace.shipping.store');
+        Route::put('/marketplace/shipping/{shippingRate}', [AdminMarketplaceController::class, 'updateShippingRate'])->name('marketplace.shipping.update');
+        Route::delete('/marketplace/shipping/{shippingRate}', [AdminMarketplaceController::class, 'destroyShippingRate'])->name('marketplace.shipping.destroy');
+        Route::get('/marketplace/orders', [AdminMarketplaceController::class, 'orders'])->name('marketplace.orders');
+        Route::get('/marketplace/orders/{order}', [AdminMarketplaceController::class, 'order'])->name('marketplace.orders.show');
+        Route::put('/marketplace/orders/{order}', [AdminMarketplaceController::class, 'updateOrder'])->name('marketplace.orders.update');
 
         Route::get('/{resource}', [AdminController::class, 'index'])->name('resource.index');
         Route::get('/{resource}/create', [AdminController::class, 'create'])->name('resource.create');

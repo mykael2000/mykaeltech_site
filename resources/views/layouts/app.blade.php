@@ -32,7 +32,7 @@
             <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="MykaelTech home"><x-logo /></a>
 
             <div class="hidden items-center gap-1 md:flex">
-                @foreach (['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'team' => 'Team', 'contact' => 'Contact'] as $route => $label)
+                @foreach (['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'marketplace' => 'Marketplace', 'team' => 'Team', 'contact' => 'Contact'] as $route => $label)
                     <a href="{{ route($route) }}" data-nav-link
                        class="rounded-lg px-3 py-2 text-sm font-medium transition {{ request()->routeIs($route.'*') ? 'active text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">{{ $label }}</a>
                 @endforeach
@@ -82,7 +82,7 @@
              x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0 -translate-y-2"
              x-cloak style="display:none" class="border-t border-white/5 bg-ink-950/95 backdrop-blur-lg md:hidden">
             <div class="page-shell flex flex-col gap-1 py-4">
-                @foreach (['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'team' => 'Team', 'contact' => 'Contact'] as $route => $label)
+                @foreach (['services' => 'Services', 'portfolio' => 'Portfolio', 'learn' => 'Learn', 'community' => 'Community', 'marketplace' => 'Marketplace', 'team' => 'Team', 'contact' => 'Contact'] as $route => $label)
                     <a href="{{ route($route) }}" @click="mobileOpen = false" data-nav-link class="rounded-lg px-3 py-2.5 text-sm font-medium transition {{ request()->routeIs($route.'*') ? 'active text-white' : 'text-slate-300 hover:bg-white/5 hover:text-white' }}">{{ $label }}</a>
                 @endforeach
                 <div class="my-2 border-t border-white/5"></div>
@@ -177,6 +177,7 @@
                     <li><a href="{{ route('portfolio') }}" class="text-slate-400 transition hover:text-white">Portfolio</a></li>
                     <li><a href="{{ route('learn') }}" class="text-slate-400 transition hover:text-white">Learn</a></li>
                     <li><a href="{{ route('community') }}" class="text-slate-400 transition hover:text-white">Community</a></li>
+                    <li><a href="{{ route('marketplace') }}" class="text-slate-400 transition hover:text-white">Marketplace</a></li>
                 </ul>
             </div>
 
