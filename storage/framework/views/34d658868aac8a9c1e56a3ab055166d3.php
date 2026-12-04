@@ -163,6 +163,50 @@
                     <button class="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 sm:w-fit">+ Add certification</button>
                 </form>
             </div>
+
+            
+            <?php
+                $currentSkills = collect($member->skills ?? [])->map(fn ($s) => trim((string) $s))->filter()->values();
+                $presetValues = collect($presetSkills)->flatten();
+                $customOnly = $currentSkills->reject(fn ($s) => $presetValues->contains($s))->implode(', ');
+            ?>
+            <div class="glass mt-6 rounded-3xl p-8" data-reveal>
+                <h2 class="text-xl font-bold text-white">🛠 Skills</h2>
+                <p class="mt-1 text-sm text-slate-400">Tick the skills you have, or type your own below. Shown on your CV and profile.</p>
+
+                <form method="POST" action="<?php echo e(route('dashboard.cv.skills')); ?>" class="mt-5">
+                    <?php echo csrf_field(); ?>
+                    <?php echo method_field('PUT'); ?>
+                    <div class="space-y-5">
+                        <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $presetSkills; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $group => $skills): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                            <div>
+                                <p class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500"><?php echo e($group); ?></p>
+                                <div class="flex flex-wrap gap-2">
+                                    <?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if BLOCK]><![endif]--><?php endif; ?><?php $__currentLoopData = $skills; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $skill): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" name="skills[]" value="<?php echo e($skill); ?>"
+                                                   <?php if($currentSkills->contains($skill)): echo 'checked'; endif; ?> class="peer sr-only">
+                                            <span class="inline-block rounded-full border border-white/10 bg-ink-800/60 px-3.5 py-1.5 text-sm text-slate-300 transition peer-checked:border-brand-400 peer-checked:bg-brand-500/20 peer-checked:text-brand-200 peer-checked:font-semibold hover:border-white/25">
+                                                <?php echo e($skill); ?>
+
+                                            </span>
+                                        </label>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                                </div>
+                            </div>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?><?php if(\Livewire\Mechanisms\ExtendBlade\ExtendBlade::isRenderingLivewireComponent()): ?><!--[if ENDBLOCK]><![endif]--><?php endif; ?>
+                    </div>
+
+                    <div class="mt-6">
+                        <label for="custom_skills" class="mb-1.5 block text-sm font-medium text-slate-300">Add your own <span class="text-slate-500">(comma separated — anything not listed above)</span></label>
+                        <input type="text" id="custom_skills" name="custom_skills" value="<?php echo e(old('custom_skills', $customOnly)); ?>" maxlength="500"
+                               placeholder="e.g. Odoo, SAP, Custom CRM development"
+                               class="w-full rounded-xl border border-white/10 bg-ink-800 px-4 py-3 text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none">
+                    </div>
+
+                    <button class="mt-5 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500">Save skills</button>
+                </form>
+            </div>
         </div>
     </section>
 

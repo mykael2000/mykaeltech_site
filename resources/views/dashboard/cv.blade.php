@@ -153,6 +153,49 @@
                     <button class="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500 sm:w-fit">+ Add certification</button>
                 </form>
             </div>
+
+            {{-- Skills --}}
+            @php
+                $currentSkills = collect($member->skills ?? [])->map(fn ($s) => trim((string) $s))->filter()->values();
+                $presetValues = collect($presetSkills)->flatten();
+                $customOnly = $currentSkills->reject(fn ($s) => $presetValues->contains($s))->implode(', ');
+            @endphp
+            <div class="glass mt-6 rounded-3xl p-8" data-reveal>
+                <h2 class="text-xl font-bold text-white">🛠 Skills</h2>
+                <p class="mt-1 text-sm text-slate-400">Tick the skills you have, or type your own below. Shown on your CV and profile.</p>
+
+                <form method="POST" action="{{ route('dashboard.cv.skills') }}" class="mt-5">
+                    @csrf
+                    @method('PUT')
+                    <div class="space-y-5">
+                        @foreach ($presetSkills as $group => $skills)
+                            <div>
+                                <p class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">{{ $group }}</p>
+                                <div class="flex flex-wrap gap-2">
+                                    @foreach ($skills as $skill)
+                                        <label class="cursor-pointer">
+                                            <input type="checkbox" name="skills[]" value="{{ $skill }}"
+                                                   @checked($currentSkills->contains($skill)) class="peer sr-only">
+                                            <span class="inline-block rounded-full border border-white/10 bg-ink-800/60 px-3.5 py-1.5 text-sm text-slate-300 transition peer-checked:border-brand-400 peer-checked:bg-brand-500/20 peer-checked:text-brand-200 peer-checked:font-semibold hover:border-white/25">
+                                                {{ $skill }}
+                                            </span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+
+                    <div class="mt-6">
+                        <label for="custom_skills" class="mb-1.5 block text-sm font-medium text-slate-300">Add your own <span class="text-slate-500">(comma separated — anything not listed above)</span></label>
+                        <input type="text" id="custom_skills" name="custom_skills" value="{{ old('custom_skills', $customOnly) }}" maxlength="500"
+                               placeholder="e.g. Odoo, SAP, Custom CRM development"
+                               class="w-full rounded-xl border border-white/10 bg-ink-800 px-4 py-3 text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none">
+                    </div>
+
+                    <button class="mt-5 rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-500">Save skills</button>
+                </form>
+            </div>
         </div>
     </section>
 

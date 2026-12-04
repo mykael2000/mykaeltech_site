@@ -53,6 +53,7 @@ Route::middleware('auth')->prefix('dashboard')->group(function () {
     Route::delete('/cv/certification/{certification}', [DashboardController::class, 'destroyCertification'])->name('dashboard.cv.certification.delete');
     Route::get('/cv/download', [CvController::class, 'download'])->name('dashboard.cv.download');
     Route::post('/cv/ai', [DashboardController::class, 'generateCvContent'])->name('dashboard.cv.ai');
+    Route::put('/cv/skills', [DashboardController::class, 'updateSkills'])->name('dashboard.cv.skills');
 });
 
 // ---------- Admin panel ----------

@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -64,7 +65,42 @@ class DashboardController extends Controller
     {
         $member = Auth::user()->communityMember()->with(['experiences', 'educations', 'certifications'])->firstOrFail();
 
-        return view('dashboard.cv', ['member' => $member]);
+        return view('dashboard.cv', [
+            'member' => $member,
+            'presetSkills' => self::PRESET_SKILLS,
+        ]);
+    }
+
+    public const PRESET_SKILLS = [
+        'Programming' => ['PHP', 'JavaScript', 'TypeScript', 'Python', 'Java', 'C#', 'Go', 'Rust', 'C++', 'Ruby', 'Swift', 'Kotlin'],
+        'Frontend' => ['HTML/CSS', 'React', 'Vue.js', 'Angular', 'Tailwind CSS', 'Bootstrap', 'Sass', 'Next.js'],
+        'Backend' => ['Laravel', 'Node.js', 'Django', 'Flask', 'Express', 'ASP.NET', 'Spring Boot', 'REST APIs', 'GraphQL', 'Microservices'],
+        'Databases' => ['MySQL', 'PostgreSQL', 'SQLite', 'MongoDB', 'Redis', 'SQL Server', 'Oracle', 'Firebase'],
+        'Tools & Cloud' => ['Git', 'GitHub', 'Docker', 'AWS', 'Azure', 'Google Cloud', 'Linux', 'CI/CD', 'Figma', 'Jira', 'Agile/Scrum'],
+        'Other' => ['UI/UX Design', 'Cybersecurity', 'DevOps', 'Testing (PHPUnit/Jest)', 'Accounting', 'Bookkeeping', 'QuickBooks', 'Excel', 'Project Management', 'Technical Support', 'Teaching/Mentoring', 'Digital Marketing'],
+    ];
+
+    public function updateSkills(Request $request): RedirectResponse
+    {
+        $member = Auth::user()->communityMember;
+
+        $validated = $request->validate([
+            'skills' => ['nullable', 'array', 'max:100'],
+            'skills.*' => ['string', 'max:60'],
+            'custom_skills' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $skills = collect($validated['skills'] ?? [])
+            ->merge(array_map('trim', explode(',', $validated['custom_skills'] ?? '')))
+            ->filter()
+            ->map(fn ($s) => Str::limit($s, 60, ''))
+            ->unique(fn ($s) => mb_strtolower($s))
+            ->values()
+            ->all();
+
+        $member->update(['skills' => $skills ?: null]);
+
+        return back()->with('success', 'Skills updated.');
     }
 
     public function storeExperience(Request $request): RedirectResponse
