@@ -63,6 +63,8 @@ Route::middleware(['auth', App\Http\Middleware\EnsureAdmin::class])
         Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
         Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
         Route::put('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
+        Route::get('/mail', [AdminController::class, 'mailForm'])->name('mail');
+        Route::post('/mail', [AdminController::class, 'sendBulkMail'])->name('mail.send');
 
         Route::get('/{resource}', [AdminController::class, 'index'])->name('resource.index');
         Route::get('/{resource}/create', [AdminController::class, 'create'])->name('resource.create');

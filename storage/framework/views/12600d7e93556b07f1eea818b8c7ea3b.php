@@ -156,4 +156,4 @@
     </div>
 </body>
 </html>
-<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views/cv/show.blade.php ENDPATH**/ ?>
+<?php /**PATH C:\xampp\htdocs\mykaeltech_site\resources\views\cv\show.blade.php ENDPATH**/ ?>

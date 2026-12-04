@@ -20,6 +20,8 @@
                     {{ $res['icon'] }} {{ $res['label'] }}
                 </a>
             @endforeach
+            <a href="{{ route('admin.mail') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.mail*') ? 'bg-indigo-500/20 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">📧 Mail</a>
+            <a href="{{ route('admin.settings') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.settings*') ? 'bg-indigo-500/20 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">⚙️ Settings</a>
             <div class="my-3 border-t border-white/10"></div>
             <a href="{{ route('home') }}" class="block rounded-lg px-3 py-2 text-slate-400 hover:bg-white/5 hover:text-white">↩ View site</a>
         </nav>

@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\BulkCommunityMail;
+use App\Models\NewsletterSubscriber;
 use App\Models\SiteSetting;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
@@ -129,6 +133,64 @@ class AdminController extends Controller
         }
 
         return back()->with('success', 'Settings saved.');
+    }
+
+    public function mailForm(): View
+    {
+        return view('admin.mail', [
+            'audiences' => [
+                'subscribers' => 'Newsletter subscribers ('.NewsletterSubscriber::where('is_active', true)->count().' active)',
+                'users' => 'All registered users ('.User::count().')',
+                'members' => 'Community members ('.\App\Models\CommunityMember::count().')',
+            ],
+            'defaultFrom' => config('mail.from.address'),
+        ]);
+    }
+
+    public function sendBulkMail(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'audience' => ['required', 'in:subscribers,users,members'],
+            'subject' => ['required', 'string', 'max:190'],
+            'body' => ['required', 'string', 'max:20000'],
+            'from_mode' => ['required', 'in:default,custom'],
+            'from_email' => ['nullable', 'required_if:from_mode,custom', 'email', 'max:190'],
+            'from_name' => ['nullable', 'string', 'max:120'],
+        ]);
+
+        $emails = match ($validated['audience']) {
+            'subscribers' => NewsletterSubscriber::where('is_active', true)->pluck('email'),
+            'users' => User::pluck('email'),
+            'members' => \App\Models\CommunityMember::with('user')->get()->pluck('user.email')->filter()->values(),
+        };
+
+        if ($emails->isEmpty()) {
+            return back()->withErrors(['audience' => 'No recipients in this audience.'])->withInput();
+        }
+
+        $fromAddress = $validated['from_mode'] === 'custom'
+            ? $validated['from_email']
+            : config('mail.from.address');
+        $fromName = $validated['from_mode'] === 'custom' && ! empty($validated['from_name'])
+            ? $validated['from_name']
+            : config('mail.from.name');
+
+        $mailable = (new BulkCommunityMail($validated['subject'], $validated['body']))
+            ->from($fromAddress, $fromName);
+
+        $sent = 0;
+        $failed = 0;
+        foreach ($emails->unique() as $email) {
+            try {
+                Mail::to($email)->send(clone $mailable);
+                $sent++;
+            } catch (\Throwable $e) {
+                report($e);
+                $failed++;
+            }
+        }
+
+        return back()->with('success', "Bulk mail sent: {$sent} delivered".($failed ? ", {$failed} failed" : '').'.');
     }
 
     private function config(string $resource): array
