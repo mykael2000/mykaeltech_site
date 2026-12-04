@@ -69,7 +69,7 @@
                     </div>
                     <?php endif; ?>
                     <form method="POST" action="<?php echo url('newsletter.php'); ?>" style="display:flex;gap:0.5rem;">
-                        <input type="hidden" name="redirect" value="<?php echo e(basename($_SERVER['PHP_SELF'] ?? 'index.php')); ?>">
+                        <input type="hidden" name="redirect" value="<?php echo htmlspecialchars(basename($_SERVER['PHP_SELF'] ?? 'index.php'), ENT_QUOTES); ?>">
                         <input type="email" name="email" required placeholder="Your email" class="form-input" style="padding:0.55rem 0.8rem;font-size:0.88rem;">
                         <button type="submit" class="btn btn-primary" style="padding:0.55rem 1rem;white-space:nowrap;" aria-label="Subscribe">
                             <i class="fas fa-paper-plane"></i>

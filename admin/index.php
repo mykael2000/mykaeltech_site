@@ -12,7 +12,10 @@ $counts = [
     'FAQs' => ['icon' => 'fa-circle-question', 'value' => count(load_collection('faqs', $GLOBALS['faqs'])), 'link' => '/admin/faqs.php'],
     'Services' => ['icon' => 'fa-cogs', 'value' => count(load_collection('services', $GLOBALS['services'])), 'link' => '/admin/services.php'],
     'Projects' => ['icon' => 'fa-briefcase', 'value' => count(load_collection('projects', $GLOBALS['projects'])), 'link' => '/admin/projects.php'],
+    'Packages' => ['icon' => 'fa-tags', 'value' => count(load_collection('packages', $GLOBALS['packages'])), 'link' => '/admin/packages.php'],
+    'Courses' => ['icon' => 'fa-graduation-cap', 'value' => count(load_collection('courses', $GLOBALS['courses'])), 'link' => '/admin/courses.php'],
     'Team' => ['icon' => 'fa-users', 'value' => count(load_collection('team', $GLOBALS['team'])), 'link' => '/admin/team.php'],
+    'Requests' => ['icon' => 'fa-inbox', 'value' => count(requests_all_safe()), 'link' => '/admin/requests.php'],
     'Users' => ['icon' => 'fa-user-group', 'value' => count(getAllUsersSafe()), 'link' => '/admin/users.php'],
     'Newsletter' => ['icon' => 'fa-envelope-open-text', 'value' => count(newsletter_all_safe()), 'link' => '/admin/newsletter.php'],
 ];
@@ -39,6 +42,9 @@ admin_header('Dashboard', 'dashboard');
         <a class="admin-btn" href="/admin/banners.php?action=add"><i class="fas fa-plus"></i>New Banner</a>
         <a class="admin-btn admin-btn-secondary" href="/admin/faqs.php?action=add"><i class="fas fa-plus"></i>New FAQ</a>
         <a class="admin-btn admin-btn-secondary" href="/admin/projects.php?action=add"><i class="fas fa-plus"></i>New Project</a>
+        <a class="admin-btn admin-btn-secondary" href="/admin/packages.php?action=add"><i class="fas fa-plus"></i>New Package</a>
+        <a class="admin-btn admin-btn-secondary" href="/admin/courses.php?action=add"><i class="fas fa-plus"></i>New Course</a>
+        <a class="admin-btn admin-btn-secondary" href="/admin/requests.php"><i class="fas fa-inbox"></i>View Requests</a>
         <a class="admin-btn admin-btn-secondary" href="/admin/team.php?action=add"><i class="fas fa-plus"></i>Add Team Member</a>
         <a class="admin-btn admin-btn-secondary" href="/admin/notifications.php"><i class="fas fa-bell"></i>Send Notification</a>
         <a class="admin-btn admin-btn-secondary" href="/admin/newsletter.php"><i class="fas fa-envelope-open-text"></i>Newsletter</a>

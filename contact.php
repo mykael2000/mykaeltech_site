@@ -4,6 +4,8 @@
  * Contact form with PHP mail() and FAQ section
  */
 require_once 'includes/config.php';
+require_once 'includes/auth/functions.php';
+require_once 'includes/requests.php';
 
 $pageTitle = 'Contact Us';
 $success = '';
@@ -11,6 +13,9 @@ $error = '';
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verifyCsrfToken($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid security token. Please refresh the page and try again.';
+    } else {
     $name = sanitizeInput($_POST['name'] ?? '');
     $email = sanitizeInput($_POST['email'] ?? '');
     $phone = sanitizeInput($_POST['phone'] ?? '');
@@ -46,6 +51,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $headers .= "Reply-To: $sanitizedEmail\r\n";
         $headers .= "X-Mailer: PHP/" . phpversion();
         
+        // Record the request so it shows up in Admin → Requests
+        request_create([
+            'type' => $isQuoteRequest ? 'quote' : 'contact',
+            'name' => $name,
+            'email' => $sanitizedEmail,
+            'phone' => $phone,
+            'service' => $service,
+            'budget' => $budget,
+            'message' => $message,
+        ]);
+
         // Send email (Note: mail() requires proper server configuration)
         $mailSent = mail($to, $emailSubject, $emailBody, $headers);
         
@@ -61,6 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = 'Thank you for your message! (Note: Email functionality requires server mail configuration. Your message has been logged.)';
             // In production, you might want to save to a file or database
         }
+    }
     }
 }
 
@@ -89,7 +106,7 @@ include 'includes/header/header.php';
 </section>
 
 <!-- Contact Section -->
-<section class="py-20 bg-gray-50">
+<section class="py-20 bg-gray-50" id="work-with-us">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <!-- Contact Information -->
@@ -195,6 +212,7 @@ include 'includes/header/header.php';
                     <?php endif; ?>
                     
                     <form method="POST" action="" data-validate>
+                        <input type="hidden" name="csrf_token" value="<?php echo generateCsrfToken(); ?>">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                             <div>
                                 <label for="name" class="form-label">

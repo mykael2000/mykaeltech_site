@@ -90,6 +90,33 @@ function default_team(): array {
     ];
 }
 
+function default_courses(): array {
+    return [
+        ['title' => 'Laravel Fundamentals', 'category' => 'Web Development', 'level' => 'Beginner', 'duration' => '6 weeks', 'price' => 'Free', 'icon' => '🔺', 'description' => 'Build real web apps with Laravel — routing, Eloquent, Blade, auth and deployment.', 'features' => ['Laravel basics & MVC', 'Eloquent ORM', 'Blade templating', 'Auth & validation', 'Deploy to production'], 'featured' => true],
+        ['title' => 'PHP & MySQL Mastery', 'category' => 'Web Development', 'level' => 'Beginner', 'duration' => '8 weeks', 'price' => '$49', 'icon' => '🐘', 'description' => 'From syntax to secure, database-driven PHP apps the way professional teams write them.', 'features' => ['PHP 8 fundamentals', 'MySQL & PDO', 'Security best practices', 'REST APIs', 'Project portfolio'], 'featured' => false],
+        ['title' => 'React & Modern JavaScript', 'category' => 'Frontend', 'level' => 'Intermediate', 'duration' => '8 weeks', 'price' => '$79', 'icon' => '⚛️', 'description' => 'Components, hooks, state management and building fast interactive UIs.', 'features' => ['ES6+ JavaScript', 'React components & hooks', 'State management', 'API integration', 'Build & deploy'], 'featured' => true],
+        ['title' => 'UI/UX Design Essentials', 'category' => 'Design', 'level' => 'Beginner', 'duration' => '5 weeks', 'price' => '$59', 'icon' => '🎨', 'description' => 'Design interfaces users love — research, wireframes, prototypes and design systems.', 'features' => ['Design thinking', 'Figma workflows', 'Wireframing & prototyping', 'Design systems', 'Usability testing'], 'featured' => false],
+        ['title' => 'Cloud & DevOps Basics', 'category' => 'Infrastructure', 'level' => 'Intermediate', 'duration' => '6 weeks', 'price' => '$89', 'icon' => '☁️', 'description' => 'Deploy, scale and monitor apps on AWS with Docker, CI/CD and infrastructure as code.', 'features' => ['AWS core services', 'Docker & containers', 'CI/CD pipelines', 'Monitoring & alerts', 'Cost optimization'], 'featured' => false],
+        ['title' => 'Accounting for Tech Founders', 'category' => 'Business', 'level' => 'Beginner', 'duration' => '4 weeks', 'price' => 'Free', 'icon' => '📊', 'description' => 'Bookkeeping, invoicing, taxes and financial dashboards for software businesses.', 'features' => ['Bookkeeping basics', 'Invoicing & payments', 'Tax essentials', 'Financial dashboards', 'Tools walkthrough'], 'featured' => true],
+        ['title' => 'Career & CV Mastery', 'category' => 'Career', 'level' => 'Beginner', 'duration' => '3 weeks', 'price' => 'Free', 'icon' => '💼', 'description' => 'Land your first tech job — CV, LinkedIn, portfolio and interview prep.', 'features' => ['ATS-friendly CVs', 'LinkedIn optimization', 'Portfolio building', 'Interview prep', 'Salary negotiation'], 'featured' => false],
+        ['title' => 'Advanced Full-Stack', 'category' => 'Web Development', 'level' => 'Advanced', 'duration' => '10 weeks', 'price' => '$149', 'icon' => '🚀', 'description' => 'Architecture, testing, queues, APIs and performance for production-grade apps.', 'features' => ['System design', 'Testing strategies', 'Queues & jobs', 'API design', 'Performance tuning'], 'featured' => false],
+    ];
+}
+
+function default_packages(): array {
+    $mk = function (string $name, string $type, string $tagline, string $price, array $features, bool $popular = false): array {
+        return ['name' => $name, 'type' => $type, 'tagline' => $tagline, 'price' => $price, 'features' => $features, 'popular' => $popular];
+    };
+    return [
+        $mk('Starter Website', 'Website', 'A clean, fast site to get you online.', '$1,500', ['Up to 5 pages', 'Mobile responsive', 'Contact form', 'SEO basics', '2 revision rounds']),
+        $mk('Business Website', 'Website', 'A complete web presence for growing businesses.', '$3,500', ['Up to 15 pages', 'CMS integration', 'Blog/news section', 'Analytics setup', 'SEO optimization', '3 revision rounds'], true),
+        $mk('E-Commerce Store', 'Website', 'Sell online with payments and inventory.', '$6,000', ['Product catalog', 'Cart & checkout', 'Payment integration', 'Order management', 'Admin dashboard', '30 days support']),
+        $mk('Web App MVP', 'App', 'Validate your idea with a working MVP.', '$8,000', ['User auth', 'Core features', 'Admin panel', 'Database design', 'API integration', 'Launch support']),
+        $mk('Mobile App', 'App', 'iOS & Android apps from a single codebase.', '$12,000', ['Cross-platform build', 'Push notifications', 'Offline support', 'App store deployment', 'Analytics', '90 days support']),
+        $mk('SaaS Platform', 'App', 'Custom software built around your workflow.', 'Custom', ['Discovery workshop', 'Custom architecture', 'Multi-tenant ready', 'Integrations', 'Dedicated team', 'Ongoing partnership'], true),
+    ];
+}
+
 function default_projects(): array {
     $logo = defined('BASE_URL') ? BASE_URL . '/public/logo.png' : '/public/logo.png';
     return [

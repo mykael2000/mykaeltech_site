@@ -4,6 +4,7 @@
  * Complete redesign: Aurora theme with animations & pop-ups
  */
 require_once 'includes/config.php';
+require_once 'includes/auth/functions.php';
 
 $pageTitle = 'Home';
 $services = $GLOBALS['services'];
@@ -18,6 +19,9 @@ if (!$featuredProjects) {
     $featuredProjects = array_slice($GLOBALS['projects'], 0, 3);
 }
 $featuredProjects = array_slice($featuredProjects, 0, 3);
+$courses = array_values(array_filter($GLOBALS['courses'], 'is_array'));
+$featuredCourses = array_values(array_filter($courses, fn($c) => !empty($c['featured'])));
+$packages = array_values(array_filter($GLOBALS['packages'], 'is_array'));
 $ctaUrl = fn($l) => is_string($l) && preg_match('#^https?://#', $l) ? $l : url($l ?: 'index.php');
 
 $typewriterWords = htmlspecialchars(json_encode($home['typewriter_words'] ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT), ENT_QUOTES);
@@ -67,6 +71,13 @@ include 'includes/header/header.php';
                         <i class="fas fa-paper-plane"></i>Get a Quote
                     </button>
                 </div>
+
+                <!-- Quick path CTAs -->
+                <div class="hero-anim-5" style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.4rem;">
+                    <a href="<?php echo url('contact.php'); ?>#work-with-us" class="pill-cta"><i class="fas fa-briefcase"></i>Work with us</a>
+                    <a href="#packages" class="pill-cta"><i class="fas fa-rocket"></i>Build your platform with us</a>
+                    <a href="#courses" class="pill-cta"><i class="fas fa-graduation-cap"></i>Learn with us</a>
+                </div>
             </div>
 
             <!-- Right: Visual -->
@@ -88,6 +99,13 @@ include 'includes/header/header.php';
                         <div class="fc-label">Client satisfaction</div>
                     </div>
                 </div>
+                <!-- Floating emoji chips -->
+                <span class="float-emoji fe-1">💻</span>
+                <span class="float-emoji fe-2">🚀</span>
+                <span class="float-emoji fe-3">☁️</span>
+                <span class="float-emoji fe-4">🎨</span>
+                <span class="float-emoji fe-5">📊</span>
+                <span class="float-emoji fe-6">🤝</span>
             </div>
         </div>
 
@@ -154,6 +172,26 @@ include 'includes/header/header.php';
                 <div class="stat-label"><?php echo htmlspecialchars($stat['label']); ?></div>
             </div>
             <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WORKSHOP IMAGES ============ -->
+<section class="py-10" style="background: #f8fafc;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="img-tile scroll-animate">
+                <img src="<?php echo asset('images/technology.jpg'); ?>" alt="Technology" onerror="this.parentNode.style.display='none'">
+                <div class="img-tile-overlay"><span>⚡</span> Modern tech stack</div>
+            </div>
+            <div class="img-tile scroll-animate reveal-delay-1">
+                <img src="<?php echo asset('images/collaboration.jpg'); ?>" alt="Team collaboration" onerror="this.parentNode.style.display='none'">
+                <div class="img-tile-overlay"><span>🤝</span> We ship as one team</div>
+            </div>
+            <div class="img-tile scroll-animate reveal-delay-2">
+                <img src="<?php echo asset('images/workspace.jpg'); ?>" alt="Workspace" onerror="this.parentNode.style.display='none'">
+                <div class="img-tile-overlay"><span>🛠️</span> Where ideas become products</div>
+            </div>
         </div>
     </div>
 </section>
@@ -355,6 +393,102 @@ include 'includes/header/header.php';
         </div>
     </div>
 </section>
+<!-- ============ COURSES ============ -->
+<?php if ($courses): ?>
+<section class="py-20" id="courses" style="background: #f8fafc;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center scroll-animate" style="margin-bottom: 3rem;">
+            <span class="section-kicker"><i class="fas fa-graduation-cap"></i> Learn with us</span>
+            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;">Courses &amp; Learning Tracks</h2>
+            <p class="text-lg text-gray-600" style="margin-top: 0.9rem; max-width: 44rem; margin-left: auto; margin-right: auto;">
+                Practical, project-based courses taught by people who ship — from your first line of PHP to production-grade apps.
+            </p>
+        </div>
+
+        <?php if ($featuredCourses): ?>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" style="margin-bottom: 2.5rem;">
+            <?php foreach (array_slice($featuredCourses, 0, 3) as $ci => $course): ?>
+            <div class="course-card course-card-featured scroll-animate <?php echo $ci === 1 ? 'reveal-delay-1' : ($ci === 2 ? 'reveal-delay-2' : ''); ?>">
+                <div class="course-icon"><?php echo $course['icon'] ?? '📚'; ?></div>
+                <span class="badge badge-primary" style="align-self:flex-start;"><?php echo htmlspecialchars($course['category'] ?? 'Course'); ?></span>
+                <h3 style="font-size:1.15rem;font-weight:800;color:#fff;margin:0.4rem 0;"><?php echo htmlspecialchars($course['title'] ?? ''); ?></h3>
+                <p style="color:rgba(255,255,255,0.85);font-size:0.88rem;line-height:1.6;"><?php echo htmlspecialchars(mb_strimwidth($course['description'] ?? '', 0, 120, '…')); ?></p>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.8rem;">
+                    <span class="course-meta"><i class="fas fa-layer-group"></i><?php echo htmlspecialchars($course['level'] ?? ''); ?></span>
+                    <span class="course-meta"><i class="fas fa-clock"></i><?php echo htmlspecialchars($course['duration'] ?? ''); ?></span>
+                    <span class="course-meta"><i class="fas fa-tag"></i><?php echo htmlspecialchars($course['price'] ?? ''); ?></span>
+                </div>
+                <a href="<?php echo url('contact.php'); ?>#work-with-us" class="btn btn-white" style="margin-top:1rem;padding:0.55rem 1.2rem;font-size:0.85rem;align-self:flex-start;">Enroll interest</a>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <?php endif; ?>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <?php foreach ($courses as $ci => $course): ?>
+            <div class="course-card scroll-animate" style="animation-delay: <?php echo ($ci % 4) * 0.08; ?>s">
+                <div class="course-icon"><?php echo $course['icon'] ?? '📚'; ?></div>
+                <span class="badge" style="background:#eef2ff;color:#4f46e5;align-self:flex-start;"><?php echo htmlspecialchars($course['category'] ?? 'Course'); ?></span>
+                <h3 style="font-size:1.05rem;font-weight:800;color:#0f172a;margin:0.5rem 0 0.3rem;"><?php echo htmlspecialchars($course['title'] ?? ''); ?></h3>
+                <p style="color:#475569;font-size:0.85rem;line-height:1.6;"><?php echo htmlspecialchars(mb_strimwidth($course['description'] ?? '', 0, 110, '…')); ?></p>
+                <?php if (!empty($course['features'])): ?>
+                <ul style="margin:0.7rem 0 0;padding-left:1.1rem;color:#334155;font-size:0.82rem;line-height:1.9;">
+                    <?php foreach (array_slice($course['features'], 0, 3) as $feat): ?>
+                    <li><?php echo htmlspecialchars($feat); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php endif; ?>
+                <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.9rem;">
+                    <span class="course-meta light"><i class="fas fa-layer-group"></i><?php echo htmlspecialchars($course['level'] ?? ''); ?></span>
+                    <span class="course-meta light"><i class="fas fa-clock"></i><?php echo htmlspecialchars($course['duration'] ?? ''); ?></span>
+                    <span class="course-meta light"><i class="fas fa-tag"></i><?php echo htmlspecialchars($course['price'] ?? ''); ?></span>
+                </div>
+                <a href="<?php echo url('contact.php'); ?>#work-with-us" class="btn btn-outline" style="margin-top:1rem;padding:0.5rem 1rem;font-size:0.82rem;align-self:flex-start;">Enroll interest</a>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
+<!-- ============ PACKAGES & PRICING ============ -->
+<?php if ($packages): ?>
+<section class="py-20" id="packages" style="background: #fff;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center scroll-animate" style="margin-bottom: 3rem;">
+            <span class="section-kicker"><i class="fas fa-tags"></i> Build your platform with us</span>
+            <h2 class="section-heading text-gray-900" style="margin-top: 1rem;">Packages &amp; Pricing</h2>
+            <p class="text-lg text-gray-600" style="margin-top: 0.9rem; max-width: 44rem; margin-left: auto; margin-right: auto;">
+                Transparent packages for websites, apps and platforms — pick one or tell us what you need.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <?php foreach ($packages as $pi => $pkg): ?>
+            <div class="package-card scroll-animate <?php echo !empty($pkg['popular']) ? 'package-card-popular' : ''; ?>" style="animation-delay: <?php echo ($pi % 3) * 0.1; ?>s">
+                <?php if (!empty($pkg['popular'])): ?><span class="package-pop-badge">Most Popular</span><?php endif; ?>
+                <span class="badge" style="background:#f0fdf4;color:#15803d;align-self:flex-start;"><?php echo htmlspecialchars($pkg['type'] ?? 'Service'); ?></span>
+                <h3 style="font-size:1.2rem;font-weight:800;color:#0f172a;margin:0.5rem 0 0.2rem;"><?php echo htmlspecialchars($pkg['name'] ?? ''); ?></h3>
+                <p style="color:#64748b;font-size:0.85rem;margin-bottom:0.6rem;"><?php echo htmlspecialchars($pkg['tagline'] ?? ''); ?></p>
+                <div style="font-size:1.9rem;font-weight:800;color:#0891b2;margin:0.4rem 0 1rem;"><?php echo htmlspecialchars($pkg['price'] ?? ''); ?></div>
+                <ul style="flex:1;display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.2rem;">
+                    <?php foreach (array_slice($pkg['features'] ?? [], 0, 6) as $feat): ?>
+                    <li style="display:flex;gap:0.55rem;align-items:flex-start;font-size:0.88rem;color:#334155;">
+                        <i class="fas fa-check-circle" style="color:#10b981;margin-top:0.25rem;"></i>
+                        <span><?php echo htmlspecialchars($feat); ?></span>
+                    </li>
+                    <?php endforeach; ?>
+                </ul>
+                <button type="button" class="btn <?php echo !empty($pkg['popular']) ? 'btn-primary' : 'btn-outline'; ?>" style="width:100%;" data-modal-open="quote-modal" data-quote-service="<?php echo htmlspecialchars($pkg['name'] ?? '', ENT_QUOTES); ?>">
+                    <i class="fas fa-paper-plane"></i>Get this package
+                </button>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
 <!-- ============ TESTIMONIALS SLIDER ============ -->
 <section class="py-20">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -493,6 +627,7 @@ include 'includes/header/header.php';
                 Tell us about your project and we'll get back to you within 24 hours.
             </p>
             <form action="<?php echo route('contact'); ?>" method="post" data-validate>
+                <input type="hidden" name="csrf_token" value="<?php echo generateCsrfToken(); ?>">
                 <input type="hidden" name="quote_request" value="1">
                 <div class="form-grid-2">
                     <div>
@@ -513,6 +648,9 @@ include 'includes/header/header.php';
                             <option value="General Inquiry">General inquiry</option>
                             <?php foreach ($services as $service): ?>
                             <option value="<?php echo htmlspecialchars($service['name'], ENT_QUOTES); ?>"><?php echo htmlspecialchars($service['name']); ?></option>
+                            <?php endforeach; ?>
+                            <?php foreach ($packages as $pkg): ?>
+                            <option value="<?php echo htmlspecialchars($pkg['name'] ?? '', ENT_QUOTES); ?>">Package: <?php echo htmlspecialchars($pkg['name'] ?? ''); ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>

@@ -4,6 +4,7 @@
  * Showcases all services with animated cards, pricing, modals, and FAQ accordion
  */
 require_once 'includes/config.php';
+require_once 'includes/auth/functions.php';
 
 $pageTitle = 'Services';
 $services = $GLOBALS['services'];
@@ -73,6 +74,7 @@ include 'includes/header/header.php';
                     
                     <div class="p-6">
                         <form method="POST" action="<?php echo url('contact.php'); ?>" class="space-y-4">
+                            <input type="hidden" name="csrf_token" value="<?php echo generateCsrfToken(); ?>">
                             <input type="hidden" name="service" value="<?php echo htmlspecialchars($service['name']); ?>">
                             <input type="hidden" name="quote_request" value="1">
                             

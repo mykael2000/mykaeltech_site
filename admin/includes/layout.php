@@ -18,6 +18,12 @@ if (!function_exists('newsletter_all_safe')) {
         return newsletter_all();
     }
 }
+if (!function_exists('requests_all_safe')) {
+    function requests_all_safe(): array {
+        require_once dirname(__DIR__, 2) . '/includes/requests.php';
+        return requests_all();
+    }
+}
 
 function admin_header(string $title, string $active): void {
     $counts = [
@@ -31,6 +37,9 @@ function admin_header(string $title, string $active): void {
         'banners' => count(load_collection('banners', $GLOBALS['banners'])),
         'users' => count(getAllUsersSafe()),
         'newsletter' => count(newsletter_all_safe()),
+        'courses' => count(load_collection('courses', $GLOBALS['courses'])),
+        'packages' => count(load_collection('packages', $GLOBALS['packages'])),
+        'requests' => count(requests_all_safe()),
     ];
     $user = e($_SESSION['admin_user'] ?? 'admin');
     ?>
@@ -64,16 +73,20 @@ function admin_header(string $title, string $active): void {
             <div class="admin-nav-section">Business</div>
             <a href="/admin/services.php" class="<?php echo $active === 'services' ? 'active' : ''; ?>"><i class="fas fa-cogs"></i>Services<span class="nav-badge"><?php echo $counts['services']; ?></span></a>
             <a href="/admin/projects.php" class="<?php echo $active === 'projects' ? 'active' : ''; ?>"><i class="fas fa-briefcase"></i>Projects<span class="nav-badge"><?php echo $counts['projects']; ?></span></a>
+            <a href="/admin/packages.php" class="<?php echo $active === 'packages' ? 'active' : ''; ?>"><i class="fas fa-tags"></i>Packages &amp; Pricing<span class="nav-badge"><?php echo $counts['packages']; ?></span></a>
+            <a href="/admin/courses.php" class="<?php echo $active === 'courses' ? 'active' : ''; ?>"><i class="fas fa-graduation-cap"></i>Courses<span class="nav-badge"><?php echo $counts['courses']; ?></span></a>
             <a href="/admin/team.php" class="<?php echo $active === 'team' ? 'active' : ''; ?>"><i class="fas fa-users"></i>Team<span class="nav-badge"><?php echo $counts['team']; ?></span></a>
             <a href="/admin/technologies.php" class="<?php echo $active === 'technologies' ? 'active' : ''; ?>"><i class="fas fa-microchip"></i>Technologies<span class="nav-badge"><?php echo $counts['technologies']; ?></span></a>
             <a href="/admin/testimonials.php" class="<?php echo $active === 'testimonials' ? 'active' : ''; ?>"><i class="fas fa-comments"></i>Testimonials<span class="nav-badge"><?php echo $counts['testimonials']; ?></span></a>
             <a href="/admin/stats.php" class="<?php echo $active === 'stats' ? 'active' : ''; ?>"><i class="fas fa-chart-simple"></i>Stats<span class="nav-badge"><?php echo $counts['stats']; ?></span></a>
             <div class="admin-nav-section">Audience</div>
             <a href="/admin/users.php" class="<?php echo $active === 'users' ? 'active' : ''; ?>"><i class="fas fa-user-group"></i>Users<span class="nav-badge"><?php echo $counts['users']; ?></span></a>
+            <a href="/admin/requests.php" class="<?php echo $active === 'requests' ? 'active' : ''; ?>"><i class="fas fa-inbox"></i>Requests<span class="nav-badge"><?php echo $counts['requests']; ?></span></a>
             <a href="/admin/notifications.php" class="<?php echo $active === 'notifications' ? 'active' : ''; ?>"><i class="fas fa-bell"></i>Notifications</a>
             <a href="/admin/newsletter.php" class="<?php echo $active === 'newsletter' ? 'active' : ''; ?>"><i class="fas fa-envelope-open-text"></i>Newsletter<span class="nav-badge"><?php echo $counts['newsletter']; ?></span></a>
             <div class="admin-nav-section">Configuration</div>
             <a href="/admin/settings.php" class="<?php echo $active === 'settings' ? 'active' : ''; ?>"><i class="fas fa-sliders"></i>Site Settings</a>
+            <a href="/admin/profile.php" class="<?php echo $active === 'profile' ? 'active' : ''; ?>"><i class="fas fa-user-gear"></i>My Profile</a>
             <a href="/index.php" target="_blank"><i class="fas fa-external-link-alt"></i>View Site</a>
             <a href="/admin/logout.php"><i class="fas fa-sign-out-alt"></i>Logout</a>
         </nav>

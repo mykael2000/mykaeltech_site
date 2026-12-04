@@ -67,9 +67,9 @@ include 'includes/header/header.php';
                     </div>
                     
                     <div class="mt-6">
-                        <button class="btn btn-outline w-full">
+                        <a href="<?php echo url('profile.php'); ?>" class="btn btn-outline w-full">
                             <i class="fas fa-edit mr-2"></i>Edit Profile
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>

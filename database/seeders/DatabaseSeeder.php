@@ -23,6 +23,16 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Seeding is disabled by default so routine deploys never overwrite
+        // live content edited via the admin panel. To seed (or re-seed) a
+        // fresh/reset database, either:
+        //   1. set SEED_ON_DEPLOY=true in the server .env, or
+        //   2. run `php artisan db:seed --force` manually over SSH.
+        if (! env('SEED_ON_DEPLOY', false)) {
+            $this->command?->warn('Database seeding is disabled (SEED_ON_DEPLOY is not set). Skipping.');
+            return;
+        }
+
         // Defensive: allow `db:seed --force` on deploy even if the target
         // database hasn't been migrated yet (e.g. first deploy raced seed
         // before migrate, or a table is missing). Skip seeding tables that

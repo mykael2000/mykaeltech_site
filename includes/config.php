@@ -198,6 +198,8 @@ $GLOBALS['banners'] = load_collection('banners', default_banners());
 $GLOBALS['faqs'] = load_collection('faqs', default_faqs());
 $GLOBALS['team'] = load_collection('team', default_team());
 $GLOBALS['projects'] = load_collection('projects', default_projects());
+$GLOBALS['courses'] = load_collection('courses', default_courses());
+$GLOBALS['packages'] = load_collection('packages', default_packages());
 
 // Helper function to get current page
 function getCurrentPage() {
