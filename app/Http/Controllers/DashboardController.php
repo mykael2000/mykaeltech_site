@@ -9,6 +9,7 @@ use App\Models\Experience;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
@@ -121,6 +122,50 @@ class DashboardController extends Controller
         $member->certifications()->create($validated);
 
         return back()->with('success', 'Certification added.');
+    }
+
+    public function generateCvContent(Request $request)
+    {
+        $validated = $request->validate([
+            'prompt' => ['required', 'string', 'min:10', 'max:1000'],
+            'company' => ['nullable', 'string', 'max:120'],
+            'position' => ['nullable', 'string', 'max:120'],
+        ]);
+
+        $apiKey = config('services.ai.api_key');
+        if (empty($apiKey)) {
+            return response()->json([
+                'message' => 'AI assist is not configured yet. Ask the site admin to set AI_API_KEY.',
+            ], 503);
+        }
+
+        $role = trim(($validated['position'] ?? '').' at '.($validated['company'] ?? ''));
+        $system = 'You write concise, professional CV bullet-style experience descriptions. '
+            .'Output plain text only: 2-4 short bullet points starting with action verbs, '
+            .'no headings, no markdown, max 600 characters total.';
+        $user = "Role: {$role}\n\nWhat I did: {$validated['prompt']}\n\nWrite the CV description.";
+
+        try {
+            $response = Http::withToken($apiKey)
+                ->timeout(30)
+                ->post(rtrim(config('services.ai.base_url'), '/').'/chat/completions', [
+                    'model' => config('services.ai.model'),
+                    'messages' => [
+                        ['role' => 'system', 'content' => $system],
+                        ['role' => 'user', 'content' => $user],
+                    ],
+                    'max_completion_tokens' => 1500,
+                ]);
+        } catch (\Throwable $e) {
+            return response()->json(['message' => 'AI request failed: '.$e->getMessage()], 502);
+        }
+
+        $text = $response->json('choices.0.message.content');
+        if (! $response->successful() || ! is_string($text) || trim($text) === '') {
+            return response()->json(['message' => 'AI request failed — please try again.'], 502);
+        }
+
+        return response()->json(['description' => trim($text)]);
     }
 
     public function destroyExperience(Experience $experience): RedirectResponse

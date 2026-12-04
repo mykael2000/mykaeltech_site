@@ -8,9 +8,14 @@
                     <h1 class="text-3xl font-extrabold text-white">CV builder</h1>
                     <p class="mt-1 text-slate-400">Fill it once — your CV lives at a shareable link and downloads as PDF.</p>
                 </div>
-                <a href="{{ route('dashboard.cv.download') }}" class="rounded-xl bg-gradient-to-r from-brand-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:from-brand-400 hover:to-violet-500">
-                    ⬇ Download my CV
-                </a>
+                <div class="flex gap-3">
+                    <a href="{{ route('dashboard.cv.preview') }}" target="_blank" rel="noopener" class="rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                        👁 View CV
+                    </a>
+                    <a href="{{ route('dashboard.cv.download') }}" class="rounded-xl bg-gradient-to-r from-brand-500 to-violet-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:from-brand-400 hover:to-violet-500">
+                        ⬇ Download my CV
+                    </a>
+                </div>
             </div>
 
             {{-- Experience --}}
@@ -48,8 +53,23 @@
                            class="rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-white focus:border-brand-400 focus:outline-none">
                     <input type="date" name="end_date"
                            class="rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-white focus:border-brand-400 focus:outline-none">
-                    <textarea name="description" rows="2" placeholder="What did you build / achieve?" maxlength="2000"
-                              class="rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none sm:col-span-2"></textarea>
+                    <div class="sm:col-span-2">
+                        <div class="mb-2 flex items-center justify-between">
+                            <label class="text-sm font-medium text-slate-300">What did you build / achieve?</label>
+                            <button type="button" id="ai-toggle" class="text-xs font-semibold text-brand-300 hover:text-brand-200">✨ AI assist</button>
+                        </div>
+                        <div id="ai-panel" class="mb-3 hidden rounded-xl border border-brand-500/30 bg-brand-500/10 p-4">
+                            <p class="text-xs text-slate-400">Describe the role in plain words — e.g. <em>"support engineer at a bank, fixed APIs and trained staff"</em> — and we'll draft a polished CV description for you.</p>
+                            <textarea id="ai-prompt" rows="2" maxlength="1000" placeholder="e.g. Junior developer at Acme — built REST APIs in Laravel, deployed to AWS, mentored two interns"
+                                      class="mt-2 w-full rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none"></textarea>
+                            <div class="mt-2 flex items-center gap-3">
+                                <button type="button" id="ai-generate" class="rounded-lg bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-500">Generate description</button>
+                                <span id="ai-status" class="text-xs text-slate-400"></span>
+                            </div>
+                        </div>
+                        <textarea id="exp-description" name="description" rows="2" maxlength="2000"
+                                  class="w-full rounded-xl border border-white/10 bg-ink-800 px-4 py-2.5 text-white placeholder:text-slate-500 focus:border-brand-400 focus:outline-none"></textarea>
+                    </div>
                     <label class="flex items-center gap-2 text-sm text-slate-400 sm:col-span-2">
                         <input type="checkbox" name="is_current" value="1" class="h-4 w-4 rounded border-white/20 bg-ink-800 text-brand-500">
                         I currently work here
@@ -135,4 +155,53 @@
             </div>
         </div>
     </section>
+
+    @push('scripts')
+    <script>
+        (function () {
+            const toggle = document.getElementById('ai-toggle');
+            const panel = document.getElementById('ai-panel');
+            const btn = document.getElementById('ai-generate');
+            const prompt = document.getElementById('ai-prompt');
+            const status = document.getElementById('ai-status');
+            const output = document.getElementById('exp-description');
+            const company = document.querySelector('input[name="company"]');
+            const position = document.querySelector('input[name="position"]');
+            if (!toggle || !btn) return;
+
+            toggle.addEventListener('click', () => panel.classList.toggle('hidden'));
+
+            btn.addEventListener('click', async () => {
+                btn.disabled = true;
+                status.textContent = 'Generating…';
+                try {
+                    const res = await fetch('{{ route('dashboard.cv.ai') }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                        },
+                        body: JSON.stringify({
+                            prompt: prompt.value,
+                            company: company ? company.value : '',
+                            position: position ? position.value : '',
+                        }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok || !data.description) {
+                        status.textContent = data.message || 'Generation failed — try again.';
+                    } else {
+                        output.value = data.description;
+                        status.textContent = 'Done — edit freely before saving.';
+                    }
+                } catch (e) {
+                    status.textContent = 'Network error — try again.';
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        })();
+    </script>
+    @endpush
 </x-app-layout>

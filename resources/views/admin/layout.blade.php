@@ -15,7 +15,7 @@
         </a>
         <nav class="space-y-1 text-sm">
             <a href="{{ route('admin.dashboard') }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.dashboard') ? 'bg-indigo-500/20 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">📊 Overview</a>
-            @foreach (config('admin.resources') as $key => $res)
+            @foreach (config('admin.resources', []) as $key => $res)
                 <a href="{{ route('admin.resource.index', $key) }}" class="block rounded-lg px-3 py-2 {{ request()->routeIs('admin.resource.*') && request()->route('resource') === $key ? 'bg-indigo-500/20 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white' }}">
                     {{ $res['icon'] }} {{ $res['label'] }}
                 </a>

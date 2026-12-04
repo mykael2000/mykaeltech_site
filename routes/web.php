@@ -44,13 +44,15 @@ Route::middleware('auth')->prefix('dashboard')->group(function () {
     Route::get('/profile', [DashboardController::class, 'editProfile'])->name('dashboard.profile');
     Route::put('/profile', [DashboardController::class, 'updateProfile'])->name('dashboard.profile.update');
     Route::get('/cv', [DashboardController::class, 'editCv'])->name('dashboard.cv');
+    Route::get('/cv/preview', [CvController::class, 'preview'])->name('dashboard.cv.preview');
     Route::post('/cv/experience', [DashboardController::class, 'storeExperience'])->name('dashboard.cv.experience');
     Route::post('/cv/education', [DashboardController::class, 'storeEducation'])->name('dashboard.cv.education');
     Route::post('/cv/certification', [DashboardController::class, 'storeCertification'])->name('dashboard.cv.certification');
     Route::delete('/cv/experience/{experience}', [DashboardController::class, 'destroyExperience'])->name('dashboard.cv.experience.delete');
     Route::delete('/cv/education/{education}', [DashboardController::class, 'destroyEducation'])->name('dashboard.cv.education.delete');
     Route::delete('/cv/certification/{certification}', [DashboardController::class, 'destroyCertification'])->name('dashboard.cv.certification.delete');
-    Route::get('/cv/download', [CvController::class, 'own'])->name('dashboard.cv.download');
+    Route::get('/cv/download', [CvController::class, 'download'])->name('dashboard.cv.download');
+    Route::post('/cv/ai', [DashboardController::class, 'generateCvContent'])->name('dashboard.cv.ai');
 });
 
 // ---------- Admin panel ----------
@@ -59,6 +61,8 @@ Route::middleware(['auth', App\Http\Middleware\EnsureAdmin::class])
     ->name('admin.')
     ->group(function () {
         Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
+        Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
+        Route::put('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
 
         Route::get('/{resource}', [AdminController::class, 'index'])->name('resource.index');
         Route::get('/{resource}/create', [AdminController::class, 'create'])->name('resource.create');

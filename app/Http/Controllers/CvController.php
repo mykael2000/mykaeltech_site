@@ -20,6 +20,13 @@ class CvController extends Controller
         return view('cv.show', ['member' => $member, 'printable' => false]);
     }
 
+    public function preview()
+    {
+        $member = Auth::user()->communityMember()->with(['user', 'experiences', 'educations', 'certifications'])->firstOrFail();
+
+        return view('cv.show', ['member' => $member, 'printable' => false]);
+    }
+
     public function download(Request $request, ?string $username = null): Response
     {
         // Owner downloads their own CV; optional username lets owners download any public CV too.

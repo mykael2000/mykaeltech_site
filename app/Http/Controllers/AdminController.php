@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\SiteSetting;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -100,6 +101,34 @@ class AdminController extends Controller
         $config['model']::findOrFail($id)->delete();
 
         return back()->with('success', 'Deleted.');
+    }
+
+    public function settings(): View
+    {
+        $settings = SiteSetting::query()->orderBy('group')->orderBy('key')->get()->groupBy('group');
+
+        return view('admin.settings', ['groups' => $settings]);
+    }
+
+    public function updateSettings(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'settings' => ['nullable', 'array'],
+            'settings.*' => ['nullable', 'string', 'max:5000'],
+            'new_key' => ['nullable', 'string', 'max:120', 'regex:/^[a-z0-9_.-]+$/i'],
+            'new_value' => ['nullable', 'string', 'max:5000'],
+            'new_group' => ['nullable', 'string', 'max:60'],
+        ]);
+
+        foreach ($validated['settings'] ?? [] as $key => $value) {
+            SiteSetting::set($key, $value, SiteSetting::query()->where('key', $key)->value('group') ?? 'general');
+        }
+
+        if (! empty($validated['new_key'])) {
+            SiteSetting::set($validated['new_key'], $validated['new_value'] ?? '', $validated['new_group'] ?: 'general');
+        }
+
+        return back()->with('success', 'Settings saved.');
     }
 
     private function config(string $resource): array
